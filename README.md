@@ -132,6 +132,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — Loam Pass flags checked against loampass.com's destination list (81 destinations, Dec 3, 2026): Panorama and Montcalm (listed as Ski Montcalm) added, so 7 Canadian parks now carry the Loam Pass badge. Loam also lists Centre Vorlage (Wakefield, QC, lift-served), not yet in this guide.
 - Nov 2026 — Road trips: “Highlight Loam Pass” option (EN/FR) colours Loam Pass parks along the trip, in Canada and the US. Map: parks only group at country / multi-province zoom; zoomed into a region, each park is its own dot.
 - Nov 2026 — Share button in the top bar (EN/FR): opens the phone's share sheet, or copies the postmillenniumrenaissance.com/parks-ca/ link (icon only on phones).
 - Nov 2026 — Map / Stats / Mountain panel moved to the top, right under its tabs and above the province list (same layout as the USA guide); on phones it used to sit below all 29 park cards.

@@ -1,6 +1,6 @@
 # Canada Lift-Served MTB Parks — Guide interactif
 
-**29 parks · 7 provinces & territories · Bilingual EN/FR**
+**30 parks · 7 provinces & territories · Bilingual EN/FR**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
 Last update: October 2026.
@@ -42,14 +42,14 @@ Open `index.html` in any modern browser. No web server, build step or installati
 
 For GitHub Pages, enable Pages on the repository; the file is already named `index.html`, so it is served at the site root.
 
-### 29 parks by province / territory
+### 30 parks by province / territory
 
-27 operated in 2026, Sir Sam's was closed for the season, and 1 (Cypress Mountain) is announced.
+28 operated in 2026, Sir Sam's was closed for the season, and 1 (Cypress Mountain) is announced.
 
 | Province / Territory | # | Parks |
 |---|---|---|
 | British Columbia | 12 | Whistler, Revelstoke, Kicking Horse, Fernie, Mount Washington, Sun Peaks, SilverStar, Big White, Panorama, Grouse Mountain, RED Mountain, Cypress Mountain (opening 2027) |
-| Québec | 9 | Mont-Sainte-Anne, Bromont, Le Massif de Charlevoix, Camp Fortune, Montcalm, Sommet Saint-Sauveur, MbPark / Mont Blanc, Mont Sutton, Vélo MSM |
+| Québec | 10 | Mont-Sainte-Anne, Bromont, Le Massif de Charlevoix, Camp Fortune, Montcalm, Sommet Saint-Sauveur, MbPark / Mont Blanc, Mont Sutton, Vélo MSM, Centre Vorlage |
 | Ontario | 2 | Horseshoe Valley, Sir Sam's (closed 2026; 2027 uncertain) |
 | Alberta | 2 | WinSport, Nitehawk Adventure Park |
 | New Brunswick | 2 | Parc-Vélo Sugarloaf, Poley Mountain |
@@ -132,7 +132,8 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
-- Dec 2026 — Loam Pass flags checked against loampass.com's destination list (81 destinations, Dec 3, 2026): Panorama and Montcalm (listed as Ski Montcalm) added, so 7 Canadian parks now carry the Loam Pass badge. Loam also lists Centre Vorlage (Wakefield, QC, lift-served), not yet in this guide.
+- Dec 2026 — Centre Vorlage (Wakefield, QC) added: chairlift-served, Loam Pass. 415 ft / 15 trails from Loam Pass; 20+ km of trails and the lift passes from centrevorlage.ca. The 126 m figure is converted from Loam's 415 ft (no metric figure is published). 30 parks.
+- Dec 2026 — Loam Pass flags checked against loampass.com's destination list (81 destinations, Dec 3, 2026): Panorama and Montcalm (listed as Ski Montcalm) added, so 7 Canadian parks now carry the Loam Pass badge.
 - Nov 2026 — Road trips: “Highlight Loam Pass” option (EN/FR) colours Loam Pass parks along the trip, in Canada and the US. Map: parks only group at country / multi-province zoom; zoomed into a region, each park is its own dot.
 - Nov 2026 — Share button in the top bar (EN/FR): opens the phone's share sheet, or copies the postmillenniumrenaissance.com/parks-ca/ link (icon only on phones).
 - Nov 2026 — Map / Stats / Mountain panel moved to the top, right under its tabs and above the province list (same layout as the USA guide); on phones it used to sit below all 29 park cards.
@@ -178,9 +179,9 @@ Il est entièrement bilingue (anglais/français), prend en charge l'affichage de
 
 Ouvrez `index.html` dans un navigateur moderne. Aucun serveur, processus de construction ou installation n'est requis. Tout le JavaScript (Leaflet 1.9.4, Leaflet.MarkerCluster 1.5.3) est intégré au fichier. Pour GitHub Pages, activez Pages sur le dépôt : le fichier s'appelle déjà `index.html`.
 
-### 29 parcs par province / territoire
+### 30 parcs par province / territoire
 
-Voir le tableau de la section anglaise — 27 parcs ont été exploités en 2026, Sir Sam's était fermé pour la saison et 1 (Cypress Mountain) est annoncé. Les noms de parcs sont identiques en anglais et en français pour la plupart des parcs québécois. Le Manitoba, la Saskatchewan, l'Île-du-Prince-Édouard, Terre-Neuve-et-Labrador, les Territoires du Nord-Ouest et le Nunavut n'ont aucun parc de vélo desservi par remontée mécanique confirmé.
+Voir le tableau de la section anglaise — 28 parcs ont été exploités en 2026, Sir Sam's était fermé pour la saison et 1 (Cypress Mountain) est annoncé. Les noms de parcs sont identiques en anglais et en français pour la plupart des parcs québécois. Le Manitoba, la Saskatchewan, l'Île-du-Prince-Édouard, Terre-Neuve-et-Labrador, les Territoires du Nord-Ouest et le Nunavut n'ont aucun parc de vélo desservi par remontée mécanique confirmé.
 
 ### Légende des badges
 

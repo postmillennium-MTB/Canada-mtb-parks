@@ -8,6 +8,21 @@
 <link rel="icon" type="image/png" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Canada Lift-Served MTB Parks | Guide des parcs vélo avec remontée</title>
+<meta name="description" content="Every lift-served mountain bike park in Canada, with a map, stats and a road-trip planner. Tous les parcs de vélo de montagne avec remontée au Canada : carte, statistiques et planificateur de virée.">
+<link rel="canonical" href="https://www.postmillenniumrenaissance.com/parks-ca/">
+<!-- Link previews. og:url is the PMR site page the Share button sends; the image is this repo's own
+     apple-touch-icon with a "summary" card, per the PMR build standard (the site wrapper page uses the
+     shared 1200x630 image). Keep the text in step with T.en.share.text / T.fr.share.text. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.postmillenniumrenaissance.com/parks-ca/">
+<meta property="og:title" content="Canada Lift-Served MTB Parks | Guide des parcs vélo avec remontée">
+<meta property="og:description" content="Every lift-served mountain bike park in Canada, with a map, stats and a road-trip planner. Tous les parcs de vélo de montagne avec remontée au Canada : carte, statistiques et planificateur de virée.">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://postmillennium-mtb.github.io/Canada-mtb-parks/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Canada Lift-Served MTB Parks | Guide des parcs vélo avec remontée">
+<meta name="twitter:description" content="Every lift-served mountain bike park in Canada, with a map, stats and a road-trip planner. Tous les parcs de vélo de montagne avec remontée au Canada : carte, statistiques et planificateur de virée.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style id="leaflet-css">/* Leaflet 1.9.4 */
@@ -2095,7 +2110,7 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
         <div class="tl-label" id="tl-l2">Gravity Logic founded</div>
       </div>
       <div class="tl-node">
-        <div class="tl-year" id="tl-y3">2025</div>
+        <div class="tl-year" id="tl-y3">2026</div>
         <div class="tl-dot"></div>
         <div class="tl-label" id="tl-l3">30 parks across Canada</div>
       </div>
@@ -2187,9 +2202,10 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
 <!-- FOOTER -->
 <footer class="footer">
   <p class="footer-note" id="footer-note">
-    Last update: November 2026. Base list sourced from <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — Becky Timbers' website. Loam Pass status subject to change. Always verify hours and season status directly with each park before visiting.<br><br>
+    Last update: December 2026. Base list sourced from <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — Becky Timbers' website. Loam Pass status subject to change. Always verify hours and season status directly with each park before visiting.<br><br>
     Trail counts, vert, and season dates are approximate and subject to change. Inclusion requires chairlift or gondola access for bikes; shuttle-only parks excluded.<br><br>
-    Sources: park websites, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, UCI MTB World Series, and others.
+    Sources: park websites, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, UCI MTB World Series, and others.<br><br>
+    Heading south? See the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US lift-served bike parks guide</a>.
   </p>
   <p class="footer-note texture-credit" id="roads-credit"></p>
   <p class="footer-note texture-credit" id="texture-credit">Background patterns adapted from US Design Patents No. 12,657 (Eugene A. Crowe, 1882) and No. 268,339, both expired.</p>
@@ -2267,7 +2283,7 @@ const T = {
     originTitle: 'Where It All Began',
     tl1: '1999', tl1l: 'Whistler opens',
     tl2: '2007', tl2l: 'Gravity Logic founded',
-    tl3: '2025', tl3l: '{n} parks across Canada',
+    tl3: '2026', tl3l: '{n} parks across Canada',
     originText: `Whistler Mountain Bike Park opened in 1999 in British Columbia — the world's first purpose-built, lift-served downhill mountain bike park at resort scale. Every park on this guide is downstream of that experiment. <strong>Gravity Logic</strong>, founded by Whistler's original trail crew in 2007, has since designed {glWord} of the {n} parks listed here — and consulted on dozens more worldwide.`,
     searchPH: 'Search parks…',
     allProvs: 'All Provinces',
@@ -2286,7 +2302,7 @@ const T = {
     mapTitle: 'Map',
     btnCanada: '🇨🇦 Canada',
     mapNote: `<strong>Provinces with no lift-served parks:</strong> Manitoba, Saskatchewan, Prince Edward Island, Newfoundland &amp; Labrador, Northwest Territories, and Nunavut have no confirmed lift-served mountain bike parks. The concentration of Canadian lift infrastructure falls primarily in mountainous BC and the Laurentian ski corridor of Québec.`,
-    footerNote: `Last update: November 2026. Base list sourced from <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — Becky Timbers' website. Loam Pass status subject to change. Always verify hours and season status directly with each park before visiting.<br><br>Trail counts, vert, and season dates are approximate and subject to change. Inclusion requires chairlift or gondola access for bikes; shuttle-only parks excluded.<br><br>Sources: park websites, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, UCI MTB World Series, and others.`,
+    footerNote: `Last update: December 2026. Base list sourced from <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — Becky Timbers' website. Loam Pass status subject to change. Always verify hours and season status directly with each park before visiting.<br><br>Trail counts, vert, and season dates are approximate and subject to change. Inclusion requires chairlift or gondola access for bikes; shuttle-only parks excluded.<br><br>Sources: park websites, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, UCI MTB World Series, and others.<br><br>Heading south? See the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US lift-served bike parks guide</a>.`,
     noResults: 'No parks match your filters.',
     searchCount: '{n} parks',
     searchCountOne: '1 park',
@@ -2397,7 +2413,7 @@ const T = {
     originTitle: 'Là où tout a commencé',
     tl1: '1999', tl1l: 'Ouverture de Whistler',
     tl2: '2007', tl2l: 'Fondation de Gravity Logic',
-    tl3: '2025', tl3l: '{n} parcs à travers le Canada',
+    tl3: '2026', tl3l: '{n} parcs à travers le Canada',
     originText: `Le parc de vélo de montagne de Whistler a ouvert en 1999 en Colombie-Britannique — le premier parc de descente à vélo construit à l'échelle d'une station de ski dans le monde. Chaque parc de ce guide est, d'une certaine façon, l'héritier de cette expérience. <strong>Gravity Logic</strong>, fondée en 2007 par l'équipe originale de constructeurs de sentiers de Whistler, a depuis conçu {glWord} des {n} parcs répertoriés ici — et conseillé des dizaines d'autres à travers le monde.`,
     searchPH: 'Rechercher un parc…',
     allProvs: 'Toutes les provinces',
@@ -2416,7 +2432,7 @@ const T = {
     mapTitle: 'Carte',
     btnCanada: '🇨🇦 Canada',
     mapNote: `<strong>Provinces sans parc avec remontée :</strong> Le Manitoba, la Saskatchewan, l'Île-du-Prince-Édouard, Terre-Neuve-et-Labrador, les Territoires du Nord-Ouest et le Nunavut n'ont aucun parc de vélo desservi par remontée mécanique. La concentration des infrastructures se trouve principalement en Colombie-Britannique et dans le corridor skiable des Laurentides au Québec.`,
-    footerNote: `Dernière mise à jour : novembre 2026. Liste de base tirée de <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — le site de Becky Timbers. Le statut du Loam Pass peut changer. Vérifiez toujours les heures et l'état de la saison directement auprès de chaque parc avant votre visite.<br><br>Le nombre de sentiers, le dénivelé et les dates de saison sont approximatifs et peuvent changer. L'inclusion exige un accès par télésiège ou télécabine pour les vélos ; les parcs navette seulement sont exclus.<br><br>Sources : sites des parcs, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, Séries mondiales UCI, entre autres.`,
+    footerNote: `Dernière mise à jour : décembre 2026. Liste de base tirée de <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — le site de Becky Timbers. Le statut du Loam Pass peut changer. Vérifiez toujours les heures et l'état de la saison directement auprès de chaque parc avant votre visite.<br><br>Le nombre de sentiers, le dénivelé et les dates de saison sont approximatifs et peuvent changer. L'inclusion exige un accès par télésiège ou télécabine pour les vélos ; les parcs navette seulement sont exclus.<br><br>Sources : sites des parcs, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, Séries mondiales UCI, entre autres.<br><br>Vous allez vers le sud? Consultez le <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">guide des parcs de vélo avec remontée aux États-Unis</a> (en anglais).`,
     noResults: 'Aucun parc ne correspond à vos filtres.',
     searchCount: '{n} parcs',
     searchCountOne: '1 parc',

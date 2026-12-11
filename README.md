@@ -3,7 +3,7 @@
 **30 parks · 7 provinces & territories · Bilingual EN/FR**
 Part of [postmillenniumrenaissance.com](https://postmillenniumrenaissance.com)
 
-Last update: October 2026.
+Last update: December 2026.
 
 [English](#english) · [Français](#français)
 
@@ -132,6 +132,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — Link previews: description, canonical link to postmillenniumrenaissance.com/parks-ca/, and Open Graph / Twitter tags (EN + FR text, PMR icon), so a shared github.io link shows a title and a line of text instead of a bare URL. Footer links to the US guide's PMR page (EN/FR). Timeline's third milestone now reads 2026 (its park count was already live); footer "Last update" moved to December 2026.
 - Dec 2026 — Road network: NM-68 (Española–Taos) added from OpenStreetMap, so trips from Albuquerque or Santa Fe reach Taos and Angel Fire directly. Earlier: access roads (OpenStreetMap) to two new US parks, Granite Gorge (NH) and Taos Ski Valley (NM); same NA_ROADS as the USA guide.
 - Dec 2026 — Centre Vorlage (Wakefield, QC) added: chairlift-served, Loam Pass. 415 ft / 15 trails from Loam Pass; 20+ km of trails and the lift passes from centrevorlage.ca. The 126 m figure is converted from Loam's 415 ft (no metric figure is published). 30 parks.
 - Dec 2026 — Loam Pass flags checked against loampass.com's destination list (81 destinations, Dec 3, 2026): Panorama and Montcalm (listed as Ski Montcalm) added, so 7 Canadian parks now carry the Loam Pass badge.

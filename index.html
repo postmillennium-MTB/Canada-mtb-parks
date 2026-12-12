@@ -1868,6 +1868,59 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
   font-size: 0.82rem; color: var(--text-muted); padding: 2.2rem 0; text-align: center;
   border: 1px dashed var(--border); border-radius: var(--r); margin-bottom: 1.4rem;
 }
+/* ── Mountain tab styles: Spike map (default), Summit crown, Classic ──
+   Same rules in the Europe, Canada, USA and New Zealand guides. Spike map and
+   Summit crown are drawn by the shared mountain-view code (drawSpikeMap,
+   drawSummitCrown); Classic is the guide's original chart, unchanged. */
+.mv-stylebar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.mv-stylebar-label { font-family: var(--font-d); font-size: 0.78rem; font-weight: 600; color: var(--text-dim); }
+.mv-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border-lit); border-radius: 18px; overflow: hidden; background: var(--bg-raised); }
+.mv-seg button {
+  font-family: var(--font-d); font-size: 0.78rem; font-weight: 600; color: var(--text-dim);
+  background: none; border: 0; padding: 0 14px; min-height: 36px; cursor: pointer;
+}
+.mv-seg button + button { border-left: 1px solid var(--border); }
+.mv-seg button:hover { color: var(--text); background: var(--bg-hover); }
+.mv-seg button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
+.mv-seg button:focus-visible, .mv-tilt input:focus-visible, .mv-open-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.mv-controls { display: flex; align-items: center; gap: 0.6rem 1.2rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.mv-tilt { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-d); font-size: 0.78rem; font-weight: 600; color: var(--text-dim); }
+.mv-tilt input { width: 140px; accent-color: var(--gold); }
+.mv-stage { position: relative; margin-bottom: 0.8rem; }
+.mv-stage svg { display: block; width: 100%; height: auto; }
+.mv-stage.mv-spikes svg { border-radius: var(--r-lg); background: var(--map-water); border: 1px solid var(--border); touch-action: pan-y; }
+.mv-stage.mv-crown { max-width: 620px; margin-left: auto; margin-right: auto; }
+.mv-stage svg text { font-family: var(--font-b); }
+.mv-hit { fill: transparent; cursor: pointer; }
+.mv-hit:focus-visible { outline: none; stroke: var(--gold); stroke-width: 2; }
+.mv-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 40%; text-align: center; pointer-events: none; }
+.mv-core b { display: block; font-family: var(--font-d); font-weight: 800; font-size: clamp(1.4rem, 6vw, 2.4rem); line-height: 1; color: var(--text); }
+.mv-core .mv-core-n { display: block; font-family: var(--font-d); font-weight: 600; font-size: clamp(0.78rem, 3vw, 0.95rem); line-height: 1.25; margin-top: 0.35rem; color: var(--text); }
+.mv-core .mv-core-t { display: block; font-size: clamp(0.68rem, 2.6vw, 0.8rem); color: var(--text-muted); margin-top: 0.15rem; }
+.mv-info {
+  background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 0.8rem 1rem; margin-bottom: 0.8rem; min-height: 3.4rem;
+  display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap;
+}
+.mv-info.mv-empty { color: var(--text-muted); font-size: 0.85rem; }
+.mv-info-v { font-family: var(--font-d); font-weight: 800; font-size: 1.6rem; line-height: 1; }
+.mv-info-txt { flex: 1 1 14rem; min-width: 0; }
+.mv-info-n { display: block; font-family: var(--font-d); font-weight: 700; font-size: 1rem; color: var(--text); }
+.mv-info-t { display: block; font-size: 0.8rem; color: var(--text-muted); }
+.mv-open-btn {
+  background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: var(--r-sm);
+  padding: 0 12px; min-height: 36px; font-family: var(--font-d); font-size: 0.75rem; font-weight: 700;
+  color: var(--gold); cursor: pointer;
+}
+.mv-open-btn:hover { background: var(--bg-hover); color: var(--gold-lit); }
+.mv-note { font-size: 0.75rem; color: var(--text-muted); margin: 0 0 1.4rem; }
+.mv-empty-note {
+  font-size: 0.82rem; color: var(--text-muted); padding: 2.2rem 0; text-align: center;
+  border: 1px dashed var(--border); border-radius: var(--r-lg); margin-bottom: 1.4rem;
+}
+.mv-flash { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 600px) { .mv-seg button, .mv-open-btn { min-height: 44px; } }
+
 /* Chart hook: maps this guide's theme variables onto the shared peak-chart
    rules below. Per-peak colour (--pk-c) is the province colour. */
 .pk-stage {
@@ -2341,6 +2394,22 @@ const T = {
     mountainRemove: 'Click to remove',
     mountainRemoveTap: 'Tap again to remove',
     mountainAria: 'Vertical drop of the selected parks, ordered west to east',
+    mountainStyle: 'Style',
+    mountainStyleSpikes: 'Spike map',
+    mountainStyleCrown: 'Summit crown',
+    mountainStyleClassic: 'Classic',
+    spikeTilt: 'Tilt',
+    spikeAria: 'Tilted map of Canada with a spike rising from each park; spike height is the park’s vertical drop',
+    spikeTap: 'Tap a spike to see its park. Taller spikes are bigger descents.',
+    crownGeo: 'By province',
+    crownTall: 'Tallest first',
+    crownAria: 'Circle of peaks, one per park, grouped by province from west to east; peak length is the park’s vertical drop',
+    crownTap: 'Tap a peak and its park shows in the middle. Tap it again to clear.',
+    crownParks: 'parks with a published vertical',
+    crownTallest: 'Tallest',
+    vizOpenCard: 'Open park card',
+    vizNone: 'No park in the current search or province filter publishes a vertical drop.',
+    vizNote: 'Only parks with a published vertical drop appear, all on one shared scale. Classic lets you pick parks for a side-by-side skyline.',
     textureCredit: 'Background patterns adapted from US Design Patents No. 12,657 (Eugene A. Crowe, 1882) and No. 268,339, both expired.',
     /* road-trip mode (Map tab) */
     trip: {
@@ -2471,6 +2540,22 @@ const T = {
     mountainRemove: 'Cliquer pour retirer',
     mountainRemoveTap: 'Touchez à nouveau pour retirer',
     mountainAria: 'Dénivelé des parcs sélectionnés, d\u2019ouest en est',
+    mountainStyle: 'Style',
+    mountainStyleSpikes: 'Carte à pics',
+    mountainStyleCrown: 'Couronne de sommets',
+    mountainStyleClassic: 'Classique',
+    spikeTilt: 'Inclinaison',
+    spikeAria: 'Carte inclinée du Canada avec un pic sur chaque parc; la hauteur du pic est le dénivelé du parc',
+    spikeTap: 'Touchez un pic pour voir son parc. Plus le pic est haut, plus la descente est grande.',
+    crownGeo: 'Par province',
+    crownTall: 'Les plus hauts d’abord',
+    crownAria: 'Cercle de sommets, un par parc, regroupés par province d’ouest en est; la longueur du sommet est le dénivelé du parc',
+    crownTap: 'Touchez un sommet et son parc s’affiche au centre. Touchez-le de nouveau pour l’effacer.',
+    crownParks: 'parcs avec un dénivelé publié',
+    crownTallest: 'Le plus haut',
+    vizOpenCard: 'Ouvrir la fiche du parc',
+    vizNone: 'Aucun parc de la recherche ou du filtre de province actuel ne publie de dénivelé.',
+    vizNote: 'Seuls les parcs avec un dénivelé publié apparaissent, tous à la même échelle. Classique permet de choisir des parcs pour une silhouette côte à côte.',
     textureCredit: 'Motifs de fond adaptés des brevets américains de dessin no 12 657 (Eugene A. Crowe, 1882) et no 268 339, tous deux expirés.',
     /* road-trip mode (Map tab) */
     trip: {
@@ -3699,6 +3784,7 @@ function pickRandomMountains() {
 function renderMountain() {
   var container = document.getElementById('mountain-widget');
   if (!container || container.hidden) return;
+  if (mountainStyle !== 'classic') { renderMountainViz(container); return; }
   var tx = T[lang];
 
   /* ── toolbar: pick-5 + count (left), clear (right) ── */
@@ -3742,7 +3828,7 @@ function renderMountain() {
     pickerHtml += '</div>';
   });
 
-  container.innerHTML = toolbarHtml + skylineHtml + pickerHtml;
+  container.innerHTML = mountainStyleBarHtml() + toolbarHtml + skylineHtml + pickerHtml;
 
   /* Peaks that weren't on the previous render get the one-off shimmer. The
      first render has nothing to compare against, so nothing shimmers then;
@@ -3755,6 +3841,448 @@ function renderMountain() {
   mountainPrev = mountainSelected.slice();
   drawMountainStage(fresh);
 }
+
+/* ── Mountain tab styles: this guide's settings for the shared code below ── */
+var MV = {
+  styleKey: 'pmr-ca-parks-mountain-style',
+  /* Spike map frames in degrees of longitude / latitude, close-ups first; the
+     last one is the whole guide. `spike` = height of the guide's tallest park
+     as a share of the drawing's width. */
+  frames: [
+    { key: 'west', label: { en: 'BC & Rockies', fr: 'C.-B. et Rocheuses' }, x0: -126.3, x1: -113.4, y0: 48.7, y1: 51.9, spike: 0.45 },
+    { key: 'east', label: { en: 'Eastern Canada', fr: 'Est du Canada' }, x0: -80.7, x1: -62.7, y0: 43.9, y1: 48.6, spike: 0.45 },
+    { key: 'all', label: { en: 'All of Canada', fr: 'Tout le Canada' }, x0: -136.5, x1: -61.5, y0: 43.2, y1: 61.6, spike: 0.26 }
+  ],
+  frameLabel: function(f) { return f.label[lang] || f.label.en; },
+  land: function() { return [CA_LAND_GEO]; },   // land shapes; each feature's properties.k picks its layer
+  layers: [
+    { k: 'other', fill: 'var(--map-other)', w: 0.6 },
+    { k: 'ca', fill: 'var(--map-land)', w: 1 },
+    { k: 'lake', fill: 'var(--map-water)', w: 0.6 }
+  ],
+  all: function() { return PARKS.filter(function(p) { return p.vertM != null; }); },
+  parks: function() { return getFilteredParks().filter(function(p) { return p.vertM != null; }); },
+  vertM: function(p) { return p.vertM; },
+  imperial: function() { return units === 'imperial'; },
+  /* bare number for spike and peak labels (both units → metres, to keep labels short) */
+  num: function(p) { return (units === 'imperial' ? p.vertFt : p.vertM).toLocaleString(); },
+  fmt: function(p) { return formatVert(p); },
+  color: function(p) { return provColor(p.province); },
+  valueColor: function(p) { return provColor(p.province); },
+  group: function(p) { return p.province; },
+  groups: PROVINCE_ORDER,
+  groupColor: function(code) { return provColor(code); },
+  groupTextColor: function(code) { return provColor(code); },
+  groupCode: function(code) { return code; },
+  groupName: function(code) { return provName(code); },
+  name: function(p) { return p.name[lang] || p.name.en; },
+  shortName: function(p) { return shortParkName(p.name[lang] || p.name.en); },
+  sub: function(p) { var c = p.city ? (p.city[lang] || p.city.en) : ''; return provName(p.province) + ' · ' + c.split(',')[0]; },
+  tx: function() { return T[lang]; },
+  rerender: function() { renderMountain(); },
+  /* Open the park's card in the list below, clearing a search or filter that hides it. */
+  open: function(p) {
+    var card = document.getElementById('card-' + p.slug);
+    if (!card) {
+      search = ''; provFilter = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('prov-filter').value = '';
+      renderParkAccordions();
+      card = document.getElementById('card-' + p.slug);
+    }
+    if (!card) return;
+    var det = card.closest('details');
+    if (det) det.open = true;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('mv-flash');
+    setTimeout(function() { card.classList.remove('mv-flash'); }, 1600);
+  }
+};
+
+/* ══════════════════════════════════════════════════ MOUNTAIN TAB STYLES (shared)
+   Three ways to show vertical drop, picked with the Style buttons at the top of
+   the Mountain tab and remembered on this device:
+     spikes  (default) a tilted map, one spike per park, spike height = vertical drop
+     crown   a ring of peaks, one per park, grouped west to east
+     classic the guide's original chart (unchanged)
+   This block is the same in the Canada, USA and New Zealand guides. Everything
+   that differs between guides (map frames, land shapes, colours, wording, how a
+   park card opens) lives in the MV settings object just above it.
+   Spikes and crown show every park with a published vertical that passes the
+   current search and filter, all on one scale (the tallest park in the guide),
+   so a filtered view still compares fairly with the full one. */
+var MOUNTAIN_STYLES = ['spikes', 'crown', 'classic'];
+var mountainStyle = 'spikes';
+try {
+  var savedMountainStyle = localStorage.getItem(MV.styleKey);
+  if (MOUNTAIN_STYLES.indexOf(savedMountainStyle) !== -1) mountainStyle = savedMountainStyle;
+} catch (e) { /* storage blocked (private mode, sandboxed iframe): keep the default */ }
+
+var mvSel = null;                 // id (as text) of the park picked in the spike map or crown
+var mvFrame = MV.startFrame || MV.frames[0].key;   // spike map frame; the last frame in MV.frames is the widest
+var mvTilt = 58;                  // spike map tilt, degrees (25–75)
+var mvCrownMode = 'geo';          // crown: 'geo' by group west to east, 'tall' tallest first
+var FT_PER_M = 3.28084;
+
+function mvEsc(s) {
+  return String(s).replace(/[&<>"']/g, function(m) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+  });
+}
+function mvMaxVert() { return Math.max.apply(null, MV.all().map(MV.vertM)); }
+function mvSegBtn(fn, val, label, on) {
+  return '<button type="button" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="' + fn + '(\'' + val + '\')">' + label + '</button>';
+}
+function mvFrameDef(key) {
+  for (var i = 0; i < MV.frames.length; i++) if (MV.frames[i].key === key) return MV.frames[i];
+  return MV.frames[MV.frames.length - 1];
+}
+function mvInFrame(p, f) { var c = p.coords; return c[1] >= f.x0 && c[1] <= f.x1 && c[0] >= f.y0 && c[0] <= f.y1; }
+
+function mountainStyleBarHtml() {
+  var tx = MV.tx();
+  return '<div class="mv-stylebar" role="group" aria-label="' + mvEsc(tx.mountainStyle) + '">'
+    + '<span class="mv-stylebar-label">' + tx.mountainStyle + '</span>'
+    + '<span class="mv-seg">'
+    + mvSegBtn('setMountainStyle', 'spikes', tx.mountainStyleSpikes, mountainStyle === 'spikes')
+    + mvSegBtn('setMountainStyle', 'crown', tx.mountainStyleCrown, mountainStyle === 'crown')
+    + mvSegBtn('setMountainStyle', 'classic', tx.mountainStyleClassic, mountainStyle === 'classic')
+    + '</span></div>';
+}
+
+function setMountainStyle(style) {
+  if (MOUNTAIN_STYLES.indexOf(style) === -1) return;
+  mountainStyle = style;
+  mvSel = null;
+  try { localStorage.setItem(MV.styleKey, style); } catch (e) {}
+  MV.rerender();
+  var btn = document.querySelector('.mv-stylebar button[aria-pressed="true"]');
+  if (btn) btn.focus();
+}
+function setSpikeFrame(f) { mvFrame = f; MV.rerender(); }
+function setCrownMode(m) { mvCrownMode = m; MV.rerender(); }
+
+/* When the search or filter leaves no park inside the frame picked, the spike
+   map falls back to the widest frame (the last one), then to any frame that
+   still has a park in it (Alaska, in the USA guide). */
+function spikeFrameKey(parks) {
+  var tries = [mvFrameDef(mvFrame), MV.frames[MV.frames.length - 1]].concat(MV.frames);
+  for (var i = 0; i < tries.length; i++) {
+    if (parks.some(function(p) { return mvInFrame(p, tries[i]); })) return tries[i].key;
+  }
+  return MV.frames[MV.frames.length - 1].key;
+}
+
+function renderMountainViz(container) {
+  var tx = MV.tx();
+  var parks = MV.parks();
+  if (mvSel != null && !parks.some(function(p) { return String(p.id) === mvSel; })) mvSel = null;
+  var controls = '';
+  if (mountainStyle === 'spikes') {
+    var fk = spikeFrameKey(parks);
+    controls = '<div class="mv-controls">'
+      + '<span class="mv-seg" role="group" aria-label="' + mvEsc(tx.mountainStyleSpikes) + '">'
+      + MV.frames.map(function(f) { return mvSegBtn('setSpikeFrame', f.key, MV.frameLabel(f), fk === f.key); }).join('')
+      + '</span>'
+      + '<label class="mv-tilt">' + tx.spikeTilt
+      + ' <input type="range" id="mv-tilt" min="25" max="75" value="' + mvTilt + '"></label>'
+      + '</div>';
+  } else {
+    controls = '<div class="mv-controls">'
+      + '<span class="mv-seg" role="group" aria-label="' + mvEsc(tx.mountainStyleCrown) + '">'
+      + mvSegBtn('setCrownMode', 'geo', tx.crownGeo, mvCrownMode === 'geo')
+      + mvSegBtn('setCrownMode', 'tall', tx.crownTall, mvCrownMode === 'tall')
+      + '</span></div>';
+  }
+  var stage = parks.length
+    ? '<div class="mv-stage mv-' + mountainStyle + '" id="mv-stage">'
+      + '<svg id="mv-svg" role="group" aria-label="' + mvEsc(mountainStyle === 'spikes' ? tx.spikeAria : tx.crownAria) + '"></svg>'
+      + (mountainStyle === 'crown' ? '<div class="mv-core" id="mv-core" aria-live="polite"></div>' : '')
+      + '</div>'
+      + '<div class="mv-info" id="mv-info" aria-live="polite"></div>'
+    : '<p class="mv-empty-note">' + tx.vizNone + '</p>';
+  container.innerHTML = mountainStyleBarHtml() + controls + stage
+    + '<p class="mv-note">' + tx.vizNote + '</p>';
+
+  var tilt = document.getElementById('mv-tilt');
+  if (tilt) tilt.addEventListener('input', function() { mvTilt = +tilt.value; drawMountainViz(); });
+  if (!container._mvBound) {
+    container._mvBound = true;
+    container.addEventListener('click', function(e) {
+      var t = e.target.closest ? e.target.closest('.mv-hit') : null;
+      if (t) mvPick(t.getAttribute('data-id'));
+      var o = e.target.closest ? e.target.closest('.mv-open-btn') : null;
+      if (o) mvOpen(o.getAttribute('data-id'));
+    });
+    container.addEventListener('keydown', function(e) {
+      var t = e.target.closest ? e.target.closest('.mv-hit') : null;
+      if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mvPick(t.getAttribute('data-id'), true); }
+    });
+  }
+  drawMountainViz();
+}
+
+function mvPick(id, keepFocus) {
+  mvSel = mvSel === id ? null : id;
+  drawMountainViz();
+  if (keepFocus) {
+    var h = document.querySelector('#mv-svg .mv-hit[data-id="' + id + '"]');
+    if (h && h.focus) h.focus();
+  }
+}
+function mvOpen(id) {
+  var p = null;
+  MV.all().forEach(function(q) { if (String(q.id) === id) p = q; });
+  if (p) MV.open(p);
+}
+
+function drawMountainViz() {
+  var svg = document.getElementById('mv-svg');
+  if (!svg) return;
+  var parks = MV.parks();
+  var sel = null;
+  parks.forEach(function(p) { if (String(p.id) === mvSel) sel = p; });
+  if (mountainStyle === 'spikes') drawSpikeMap(svg, parks, sel);
+  else drawSummitCrown(svg, parks, sel);
+  var stage = document.getElementById('mv-stage');
+  if (stage) stage._mvW = stage.clientWidth;
+
+  var tx = MV.tx(), info = document.getElementById('mv-info');
+  if (!info) return;
+  if (!sel) {
+    info.className = 'mv-info mv-empty';
+    info.textContent = mountainStyle === 'spikes' ? tx.spikeTap : tx.crownTap;
+    return;
+  }
+  info.className = 'mv-info';
+  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
+    + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(sel)) + '</span>'
+    + '<span class="mv-info-t">' + mvEsc(MV.sub(sel)) + '</span></span>'
+    + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(sel.id) + '">' + tx.vizOpenCard + '</button>';
+}
+
+/* Ring bounding boxes of the guide's land shapes, worked out once, so each
+   redraw skips the rings that sit outside the frame. */
+var mvLandRings = null;
+function mvRings() {
+  if (mvLandRings) return mvLandRings;
+  mvLandRings = [];
+  MV.land().forEach(function(layer) {
+    layer.features.forEach(function(ft) {
+      var k = layer.k || ft.properties.k, polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+      polys.forEach(function(poly) {
+        poly.forEach(function(ring) {
+          var mx = Infinity, Mx = -Infinity, my = Infinity, My = -Infinity;
+          ring.forEach(function(pt) {
+            if (pt[0] < mx) mx = pt[0]; if (pt[0] > Mx) Mx = pt[0];
+            if (pt[1] < my) my = pt[1]; if (pt[1] > My) My = pt[1];
+          });
+          mvLandRings.push({ k: k, ring: ring, b: [mx, Mx, my, My] });
+        });
+      });
+    });
+  });
+  return mvLandRings;
+}
+
+function drawSpikeMap(svg, parks, sel) {
+  var f = mvFrameDef(spikeFrameKey(parks)), close = f !== MV.frames[MV.frames.length - 1];
+  var stage = svg.parentNode;
+  var W = Math.max(stage.clientWidth || 0, 320), t = mvTilt * Math.PI / 180;
+  var kx = Math.cos((f.y0 + f.y1) / 2 * Math.PI / 180);
+  var pad = 14, sx = (W - 2 * pad) / ((f.x1 - f.x0) * kx);
+  var ct = Math.cos(t), st = Math.sin(t);
+  var groundH = (f.y1 - f.y0) * sx * ct;
+  var K = f.spike * W / mvMaxVert() * st;
+  var vis = parks.filter(function(p) { return mvInFrame(p, f); });
+  var head = Math.max.apply(null, [34].concat(vis.map(function(p) { return MV.vertM(p) * K - (f.y1 - p.coords[0]) * sx * ct; }))) + 30;
+  var H = Math.round(head + groundH + pad);
+  function X(lon) { return pad + (lon - f.x0) * kx * sx; }
+  function Y(lat) { return head + (f.y1 - lat) * sx * ct; }
+  function n(v) { return v.toFixed(1); }
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+
+  var o = '<defs><clipPath id="mv-clip"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>'
+    + '<g clip-path="url(#mv-clip)"><rect width="' + W + '" height="' + H + '" fill="var(--map-water)"/>';
+  /* land, one path per layer, in the order MV.layers lists them (lakes last, on top) */
+  var paths = {};
+  MV.layers.forEach(function(l) { paths[l.k] = ''; });
+  mvRings().forEach(function(r) {
+    var b = r.b;
+    if (paths[r.k] == null) return;
+    if (b[1] < f.x0 - 2 || b[0] > f.x1 + 2 || b[3] < f.y0 - 2 || b[2] > f.y1 + 2) return;
+    paths[r.k] += 'M' + r.ring.map(function(pt) { return n(X(pt[0])) + ',' + n(Y(pt[1])); }).join('L') + 'Z';
+  });
+  MV.layers.forEach(function(l) {
+    if (paths[l.k]) o += '<path d="' + paths[l.k] + '" fill="' + l.fill + '" fill-rule="evenodd" stroke="' + (l.stroke || 'var(--map-line)') + '" stroke-width="' + l.w + '" stroke-linejoin="round"/>';
+  });
+
+  /* spikes, back (north) to front (south) */
+  vis.sort(function(a, b) { return b.coords[0] - a.coords[0]; });
+  var w = close ? Math.max(4, W / 150) : Math.max(3, W / 230);
+  var hits = '';
+  vis.forEach(function(p) {
+    var x = X(p.coords[1]), y = Y(p.coords[0]), h = Math.max(MV.vertM(p) * K, 3), c = MV.color(p);
+    var on = sel === p, dim = sel && !on;
+    var L = n(x - w) + ',' + n(y), T0 = n(x) + ',' + n(y - h), B = n(x) + ',' + n(y + w * ct * 0.6), R = n(x + w) + ',' + n(y);
+    o += '<g opacity="' + (dim ? 0.55 : 1) + '">'
+      + '<ellipse cx="' + n(x) + '" cy="' + n(y) + '" rx="' + n(w * 1.6) + '" ry="' + n(w * 1.6 * ct) + '" fill="#000" opacity=".18"/>'
+      + '<path d="M' + L + 'L' + T0 + 'L' + B + 'Z" fill="' + c + '"/>'
+      + '<path d="M' + B + 'L' + T0 + 'L' + R + 'Z" fill="' + c + '"/>'
+      + '<path d="M' + B + 'L' + T0 + 'L' + R + 'Z" fill="#000" opacity=".28"/>'
+      + (on ? '<path d="M' + L + 'L' + T0 + 'L' + R + '" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>' : '')
+      + '</g>';
+    var hw = Math.max(w, 9);
+    hits += '<path class="mv-hit" data-id="' + mvEsc(p.id) + '" tabindex="0" role="button" aria-pressed="' + (on ? 'true' : 'false') + '"'
+      + ' aria-label="' + mvEsc(MV.name(p) + ', ' + MV.groupName(MV.group(p)) + ', ' + MV.fmt(p)) + '"'
+      + ' d="M' + n(x - hw) + ',' + n(y + 6) + 'L' + n(x - 6) + ',' + n(y - h - 10) + 'L' + n(x + 6) + ',' + n(y - h - 10) + 'L' + n(x + hw) + ',' + n(y + 6) + 'Z"/>';
+  });
+
+  /* value labels: the tallest few plus the picked park, skipped where they'd overlap */
+  var tops = vis.slice().sort(function(a, b) { return MV.vertM(b) - MV.vertM(a); }).slice(0, close ? 4 : 3);
+  var order = vis.slice().sort(function(a, b) { return ((b === sel) - (a === sel)) || (MV.vertM(b) - MV.vertM(a)); });
+  var boxes = [], labels = '';
+  order.forEach(function(p) {
+    if (tops.indexOf(p) === -1 && p !== sel) return;
+    var x = X(p.coords[1]), ly = Y(p.coords[0]) - Math.max(MV.vertM(p) * K, 3) - 7;
+    if (p !== sel && boxes.some(function(b) { return Math.abs(b.x - x) < 37 && Math.abs(b.y - ly) < 24; })) return;
+    boxes.push({ x: x, y: ly });
+    labels += '<text x="' + n(x) + '" y="' + n(ly) + '" font-size="12" font-weight="600" text-anchor="middle" fill="var(--text)"'
+      + ' paint-order="stroke" stroke="var(--map-water)" stroke-width="4" stroke-linejoin="round">' + mvEsc(MV.num(p)) + '</text>';
+  });
+
+  /* scale spike, in whichever corner covers the fewest spikes (bottom right on a tie) */
+  var imp = MV.imperial(), maxU = mvMaxVert() * (imp ? FT_PER_M : 1);
+  var sv = (imp ? [3000, 1000, 500] : [1000, 500, 200, 100]).filter(function(v) { return v <= maxU; })[0] || (imp ? 500 : 100);
+  var sh = (imp ? sv / FT_PER_M : sv) * K, bx, by, best = Infinity;
+  [[W - pad - 74, H - pad - sh - 4], [pad + 8, H - pad - sh - 4], [W - pad - 74, pad + 4], [pad + 8, pad + 4]].forEach(function(c) {
+    var hit = vis.filter(function(p) {
+      var x = X(p.coords[1]), y = Y(p.coords[0]), top = y - Math.max(MV.vertM(p) * K, 3) - 20;
+      return x > c[0] - 6 - w && x < c[0] + 74 + w && y + 4 > c[1] - 6 && top < c[1] + sh + 6;
+    }).length;
+    if (hit < best) { best = hit; bx = c[0]; by = c[1]; }
+  });
+  var scaleTxt = sv.toLocaleString('en') + (imp ? ' ft' : ' m');
+  o += '<g aria-hidden="true">'
+    + '<rect x="' + n(bx - 6) + '" y="' + n(by - 6) + '" width="80" height="' + n(sh + 12) + '" rx="6" fill="var(--map-water)" opacity=".85"/>'
+    + '<path d="M' + n(bx - 4) + ',' + n(by) + 'H' + n(bx + 4) + 'M' + n(bx) + ',' + n(by) + 'V' + n(by + sh) + 'M' + n(bx - 4) + ',' + n(by + sh) + 'H' + n(bx + 4) + '" stroke="var(--text)" stroke-width="1.5" fill="none"/>'
+    + '<text x="' + n(bx + 8) + '" y="' + n(by + sh / 2 + 4) + '" font-size="12" fill="var(--text)">' + scaleTxt + '</text></g>';
+  svg.innerHTML = o + labels + hits + '</g>';
+}
+
+/* Crown: inside a group, tallest in the middle, so each group reads as one mountain. */
+function mvHump(ps) {
+  var s = ps.slice().sort(function(a, b) { return MV.vertM(a) - MV.vertM(b); }), L = [], R = [];
+  s.forEach(function(p, i) { (i % 2 ? L : R).push(p); });
+  return L.concat(R.reverse());
+}
+
+function drawSummitCrown(svg, parks, sel) {
+  var tx = MV.tx();
+  var cx = 300, cy = 300, R0 = 130, LEN = 150, K = LEN / mvMaxVert();
+  function pol(r, a) { return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
+  function n(v) { return v.toFixed(1); }
+  svg.setAttribute('viewBox', '0 0 600 600');
+
+  /* groups clockwise from the top, west to east by the mean longitude of their parks */
+  var groups = [];
+  MV.groups.forEach(function(code) {
+    var ps = parks.filter(function(p) { return MV.group(p) === code; });
+    if (!ps.length) return;
+    groups.push({ code: code, ps: ps, lng: ps.reduce(function(a, p) { return a + p.coords[1]; }, 0) / ps.length });
+  });
+  groups.sort(function(a, b) { return a.lng - b.lng; });
+  var slots = [];
+  if (mvCrownMode === 'geo') {
+    groups.forEach(function(g) { mvHump(g.ps).forEach(function(p) { slots.push(p); }); slots.push(null, null); });
+  } else {
+    parks.slice().sort(function(a, b) { return MV.vertM(b) - MV.vertM(a); }).forEach(function(p) { slots.push(p); });
+    slots.push(null, null, null);
+  }
+  var da = 2 * Math.PI / Math.max(slots.length, 12);
+
+  /* rings: every 500 m (solid at each 1,000), or every 1,000 ft (solid at each 3,000);
+     a guide whose tallest park is under 1,000 m / 3,000 ft gets finer rings */
+  var imp = MV.imperial(), unitM = imp ? 1 / FT_PER_M : 1, maxU = mvMaxVert() / unitM, o = '';
+  var big = maxU >= (imp ? 3000 : 1000);
+  var step = imp ? (big ? 1000 : 500) : (big ? 500 : 100), solid = imp ? (big ? 3000 : 1000) : (big ? 1000 : 200);
+  for (var v = step; v <= maxU; v += step) {
+    o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + n(R0 + v * unitM * K) + '" fill="none" stroke="var(--border)" stroke-width="1"'
+      + (v % solid ? ' stroke-dasharray="2 4"' : '') + '/>';
+  }
+  o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R0 + '" fill="var(--bg-card)" stroke="var(--border-lit)" stroke-width="1.5"/>';
+  for (var lv = solid; lv <= maxU; lv += solid) {
+    var lr = R0 + lv * unitM * K;
+    o += '<text x="' + cx + '" y="' + n(cy + lr + 13) + '" font-size="11" text-anchor="middle" fill="var(--text-muted)"'
+      + ' paint-order="stroke" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round">' + lv.toLocaleString('en') + (imp ? ' ft' : ' m') + '</text>';
+  }
+
+  /* group arcs and codes inside the ring */
+  var arcs = '';
+  if (mvCrownMode === 'geo') {
+    var i0 = 0;
+    groups.forEach(function(g) {
+      var a0 = i0 * da + da * 0.15, a1 = (i0 + g.ps.length) * da - da * 0.15, r = R0 - 7;
+      var p0 = pol(r, a0), p1 = pol(r, a1), c = MV.groupColor(g.code);
+      arcs += '<path d="M' + n(p0[0]) + ',' + n(p0[1]) + 'A' + r + ',' + r + ' 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + n(p1[0]) + ',' + n(p1[1]) + '"'
+        + ' fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/>';
+      var lp = pol(R0 - 22, (a0 + a1) / 2);
+      arcs += '<text x="' + n(lp[0]) + '" y="' + n(lp[1]) + '" font-size="11" font-weight="600" fill="' + MV.groupTextColor(g.code) + '" text-anchor="middle" dominant-baseline="middle">'
+        + mvEsc(MV.groupCode(g.code)) + '<title>' + mvEsc(MV.groupName(g.code)) + '</title></text>';
+      i0 += g.ps.length + 2;
+    });
+  }
+
+  var top = parks.slice().sort(function(a, b) { return MV.vertM(b) - MV.vertM(a); })[0];
+  var peaks = '', hits = '';
+  slots.forEach(function(p, i) {
+    if (!p) return;
+    var a = (i + 0.5) * da, h = Math.max(MV.vertM(p) * K, 4), c = MV.color(p), on = sel === p, dim = sel && !on;
+    var half = Math.min(da * 0.46, 0.05);
+    var b0 = pol(R0, a - half), b1 = pol(R0, a + half), tp = pol(R0 + h, a), m = pol(R0, a);
+    var B0 = n(b0[0]) + ',' + n(b0[1]), B1 = n(b1[0]) + ',' + n(b1[1]), TP = n(tp[0]) + ',' + n(tp[1]), M = n(m[0]) + ',' + n(m[1]);
+    peaks += '<g opacity="' + (dim ? 0.35 : 1) + '">'
+      + '<path d="M' + B0 + 'L' + TP + 'L' + M + 'Z" fill="' + c + '"/>'
+      + '<path d="M' + M + 'L' + TP + 'L' + B1 + 'Z" fill="' + c + '"/>'
+      + '<path d="M' + M + 'L' + TP + 'L' + B1 + 'Z" fill="#000" opacity=".22"/>'
+      + (on ? '<path d="M' + B0 + 'L' + TP + 'L' + B1 + '" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/>' : '')
+      + '</g>';
+    if (on || p === top) {
+      var lp = pol(R0 + h + 14, a);
+      peaks += '<text x="' + n(lp[0]) + '" y="' + n(lp[1]) + '" font-size="12" font-weight="600" fill="var(--text)" text-anchor="middle" dominant-baseline="middle"'
+        + ' paint-order="stroke" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round">' + mvEsc(MV.num(p)) + '</text>';
+    }
+    var hr = R0 + Math.max(h, 40) + 8;
+    var h0 = pol(R0 - 2, a - da / 2), h1 = pol(R0 - 2, a + da / 2), h2 = pol(hr, a + da / 2), h3 = pol(hr, a - da / 2);
+    hits += '<path class="mv-hit" data-id="' + mvEsc(p.id) + '" tabindex="0" role="button" aria-pressed="' + (on ? 'true' : 'false') + '"'
+      + ' aria-label="' + mvEsc(MV.name(p) + ', ' + MV.groupName(MV.group(p)) + ', ' + MV.fmt(p)) + '"'
+      + ' d="M' + n(h0[0]) + ',' + n(h0[1]) + 'L' + n(h3[0]) + ',' + n(h3[1]) + 'L' + n(h2[0]) + ',' + n(h2[1]) + 'L' + n(h1[0]) + ',' + n(h1[1]) + 'Z"/>';
+  });
+  svg.innerHTML = o + arcs + peaks + hits;
+
+  var core = document.getElementById('mv-core');
+  if (!core) return;
+  if (sel) {
+    core.innerHTML = '<b style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</b>'
+      + '<span class="mv-core-n">' + mvEsc(MV.shortName(sel)) + '</span>'
+      + '<span class="mv-core-t">' + mvEsc(MV.groupName(MV.group(sel))) + '</span>';
+  } else {
+    core.innerHTML = '<b>' + parks.length + '</b>'
+      + '<span class="mv-core-n">' + tx.crownParks + '</span>'
+      + '<span class="mv-core-t">' + tx.crownTallest + ': ' + mvEsc(MV.shortName(top)) + ', ' + mvEsc(MV.fmt(top)) + '</span>';
+  }
+}
+
+/* Redraw at a new width (phone turned, window resized). */
+var mvResizeTimer = null;
+window.addEventListener('resize', function() {
+  clearTimeout(mvResizeTimer);
+  mvResizeTimer = setTimeout(function() {
+    var mvs = document.getElementById('mv-stage');
+    if (mvs && mvs.clientWidth && mvs.clientWidth !== mvs._mvW) drawMountainViz();
+  }, 120);
+});
+/* ══════════════════════════════════════════════════ END MOUNTAIN TAB STYLES */
 
 /* Park → chart item for the shared peak chart (renderPeakChart, below). */
 function drawMountainStage(fresh) {
@@ -5225,11 +5753,13 @@ document.getElementById('units-toggle').addEventListener('change', e => {
 ['input', 'search'].forEach(ev => document.getElementById('search-input').addEventListener(ev, e => {
   search = e.target.value;
   renderParkAccordions();
+  if (mapView === 'mountain' && mountainStyle !== 'classic') renderMountain();
 }));
 
 document.getElementById('prov-filter').addEventListener('change', e => {
   provFilter = e.target.value;
   renderParkAccordions();
+  if (mapView === 'mountain' && mountainStyle !== 'classic') renderMountain();
 });
 
 /* ══════════════════════════════════════════════════ INIT */

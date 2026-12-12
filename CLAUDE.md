@@ -307,6 +307,16 @@ this line, word for word:
   labels, hover/tap only (dense). Hover or keyboard focus floats the name over the
   peak; on touch, first tap shows it and a second tap removes the peak. A peak
   that was not on the previous render plays a one-off shimmer (`pk-fresh`).
+- **Spike map and Summit crown = `MOUNTAIN TAB STYLES (shared)`** (search that name;
+  styles are the `.mv-*` rules). The Mountain tab opens on the Spike map; a Style
+  setting at the top switches to Summit crown or back to Classic (the
+  `renderPeakChart` chart above), and the choice is remembered on the device. This
+  block is a **triplet copy**: the same code, byte-for-byte, sits in the USA, Canada and
+  New Zealand guides. Fix it in one, copy the whole block to the other two. Everything
+  that differs per guide (map frames, land shapes, region colours, wording, how a park
+  card opens) lives in the `var MV = {...}` settings object just above the block. Only
+  parks with a published vertical drop appear, on one scale set by the guide's tallest
+  park, and both views follow the list's search box and filters.
 - **Page texture = two layers from the PMR texture catalogue**
   (`postmillennium-MTB/pmr-website` → `textures/`), designed in the texture studio:
   layer 1 `crowe-1882-12657` (adapted from US Design Patent 12,657, Eugene A.

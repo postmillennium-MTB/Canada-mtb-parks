@@ -13,11 +13,11 @@ Last update: December 2026.
 
 ### About
 
-A single-file interactive HTML guide to every lift-served mountain bike park in Canada: parks reached by chairlift, gondola or similar fixed lift for bike uplift. It covers seven provinces and territories and was built for trail advocacy, tourism research and the Canadian MTB community.
+A single-file interactive HTML guide to every lift-served mountain bike park in Canada: parks reached by chairlift, gondola, funicular or similar fixed lift for bike uplift, with dedicated downhill trails to ride back down. It covers seven provinces and territories and was built for trail advocacy, tourism research and the Canadian MTB community.
 
 It is fully bilingual (English/French), supports Metric / Imperial / Both unit display, and is self-contained. The only thing loaded from the network is the Google Fonts stylesheet; the map is built in.
 
-**Scope.** "Bike park" here means lift-access, downhill-oriented riding. Pump tracks, dirt-jump lines, skills parks and shuttle-only operations are excluded even when the operator calls them a bike park. The test is "is there a lift", never "does the operator call it a bike park". (Nitehawk, Sir Sam's, Mont Sutton and Vélo MSM are included with the *Surface Lift* or *Limited Uplift* badges so the limitation is visible.) See `CLAUDE.md` for the reasoning.
+**Scope.** "Bike park" here means lift-access, downhill-oriented riding: a chairlift, gondola or funicular carries bikes up to dedicated downhill trails. Pump tracks, dirt-jump lines, skills parks and shuttle-only operations are excluded even when the operator calls them a bike park. The test is "is there a lift", never "does the operator call it a bike park". (Nitehawk, Sir Sam's, Mont Sutton and Vélo MSM are included with the *Surface Lift* or *Limited Uplift* badges so the limitation is visible.) See `CLAUDE.md` for the reasoning.
 
 ### Features
 
@@ -145,6 +145,13 @@ it, or add `--github` to compare what is on GitHub. It prints OK for each block 
 the lines that drifted. A new feature that every guide should get belongs in a shared
 block, with the per-guide settings kept outside it.
 
+**Same inclusion rule in all four.** A park is in when a lift carries bikes up to
+dedicated downhill trails: a chairlift, gondola, cable car or funicular. Canada and Europe
+also list a few drag-lift parks, marked with the Surface Lift badge. Shuttle-only riding,
+pump tracks and skills parks are out, whatever the operator calls them. Each guide states
+the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
+and Europe in the note above the map), so a change to the rule goes into all four.
+
 The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
 folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
 into both pages, and `sync-other-parks.js` copies each country's parks into the other
@@ -180,6 +187,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — Inclusion rule now names funiculars: "chairlift, gondola or funicular access for bikes, with dedicated downhill trails to ride back down" (footer, EN/FR; same rule in all four guides). No Canadian park was left out for having a funicular, so the park list is unchanged.
 - Dec 2026 — "Other bike parks:" row under the title, with flag links to the USA, Europe and New Zealand guides (the same row in all four guides; text in French when the page is). `tools/check-shared.py` added to catch shared code that drifts between the guides.
 - Dec 2026 — Mountain tab: Spike map is now the default (a tilted map of Canada, one spike per park, height = vertical drop; BC & Rockies, Eastern Canada or all of Canada, with a tilt slider). Summit crown (a ring of peaks by province, or tallest first) and Classic (the original skyline) are a tap away under Style, and the choice is remembered. Built from the Europe guide's version; the same code block runs in the USA and New Zealand guides. All 30 parks publish a vertical, so all 30 appear.
 - Dec 2026 — Link previews: description, canonical link to postmillenniumrenaissance.com/parks-ca/, and Open Graph / Twitter tags (EN + FR text, PMR icon), so a shared github.io link shows a title and a line of text instead of a bare URL. Footer links to the US guide's PMR page (EN/FR). Timeline's third milestone now reads 2026 (its park count was already live); footer "Last update" moved to December 2026.
@@ -207,11 +215,11 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### À propos
 
-Guide HTML interactif en fichier unique répertoriant les parcs de vélo de montagne desservis par remontée mécanique au Canada : parcs accessibles par télésiège, télécabine ou remontée fixe similaire pour le transport des vélos. Il couvre sept provinces et territoires et a été conçu pour le plaidoyer en faveur des sentiers, la recherche touristique et la communauté canadienne du vélo de montagne.
+Guide HTML interactif en fichier unique répertoriant les parcs de vélo de montagne desservis par remontée mécanique au Canada : parcs accessibles par télésiège, télécabine, funiculaire ou remontée fixe similaire pour le transport des vélos, avec des sentiers de descente aménagés pour redescendre. Il couvre sept provinces et territoires et a été conçu pour le plaidoyer en faveur des sentiers, la recherche touristique et la communauté canadienne du vélo de montagne.
 
 Il est entièrement bilingue (anglais/français), prend en charge l'affichage des unités métriques / impériales / les deux, et est autonome. Seule la feuille de style Google Fonts est chargée depuis le réseau ; la carte est intégrée.
 
-**Portée.** Ici, « parc de vélo » signifie une descente desservie par remontée. Les pumptracks, lignes de dirt jump, parcs d'habiletés et services de navette seulement sont exclus, même si l'exploitant les appelle « parc de vélo ». Le critère : y a-t-il une remontée ? Voir `CLAUDE.md`.
+**Portée.** Ici, « parc de vélo » signifie une descente desservie par remontée : un télésiège, une télécabine ou un funiculaire monte les vélos jusqu'à des sentiers de descente aménagés. Les pumptracks, lignes de dirt jump, parcs d'habiletés et services de navette seulement sont exclus, même si l'exploitant les appelle « parc de vélo ». Le critère : y a-t-il une remontée ? Voir `CLAUDE.md`.
 
 ### Fonctionnalités
 

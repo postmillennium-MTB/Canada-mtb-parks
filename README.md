@@ -27,7 +27,11 @@ It is fully bilingual (English/French), supports Metric / Imperial / Both unit d
 - Interactive Leaflet map with province-coloured markers and clustering
 - **Road-trip mode** on the map: press *Plan a road trip*, draw your route with a finger or mouse, and it snaps to real highways (ferries included, so Vancouver Island works). Parks within a chosen distance are numbered in travel order with their km marker and how far off the route they sit; tick up to 9 as stops and open the trip in Google Maps. A loop drawn back to its start is planned as a round trip. Follows the language and units toggles.
 - **Stats** view: rank all parks by vertical drop or trail distance, or filter by badge
-- **Mountain** view: pick parks and see their vertical drop as a skyline of peaks
+- **Mountain** view, three styles picked with the Style buttons and remembered on the device:
+  - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. BC & Rockies close-up, Eastern Canada close-up or all of Canada, with a tilt slider.
+  - **Summit crown**: a ring of peaks, one per park, grouped by province from west to east, or sorted tallest first.
+  - **Classic**: pick parks and see their vertical drop as a skyline of peaks (the shared peak chart, unchanged).
+  Spike map and Summit crown follow the search and province filter, and draw every park on one shared scale. Their code is the same block in the Canada, USA and New Zealand guides; only the `MV` settings object above it differs.
   - label style adapts to how many peaks are shown (names under each peak, rotated names, or hover/tap only)
   - hover or keyboard focus floats the park name over its peak; on touch, first tap shows the name and a second tap removes the peak
   - a newly added peak shimmers once
@@ -105,6 +109,7 @@ The badge list and its order live in one place (`BADGE_ORDER` in `index.html`); 
 - Leaflet 1.9.4 and Leaflet.MarkerCluster 1.5.3 embedded inline
 - **Map:** real province, territory, neighbouring-country and lake outlines from Natural Earth (public domain) baked into the file, with city labels that appear as you zoom. No tile server, no outside requests, re-coloured by each theme. (It used OpenStreetMap tiles until November 2026; CARTO before that, until CARTO required an API key.)
 - **Road-trip highways:** `CA_ROADS`, every Canadian road class plus ferries from Natural Earth's public-domain 1:10m roads (~74,000 km in ~28 KB), baked into the file. `tools/build-road-network.py ne_10m_roads out.json 0.01 4 250 CAN` rebuilds it exactly (the USA guide uses the same script). No routing server. Routing never crosses into the US yet; cross-border trips are a known next step.
+- **Mountain tab styles** (Spike map, Summit crown) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in the USA and New Zealand guides. What is Canada's own sits in the `MV` settings object just above it: the map frames (`frames`, in degrees), the land shapes, colours, wording and how a park card opens. Change the shared block in all three guides or none.
 - Iframe-safe and mobile-first; designed to embed on postmillenniumrenaissance.com and in Pinkbike articles
 - No analytics and no data collection; the only external request is Google Fonts
 
@@ -132,6 +137,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — Mountain tab: Spike map is now the default (a tilted map of Canada, one spike per park, height = vertical drop; BC & Rockies, Eastern Canada or all of Canada, with a tilt slider). Summit crown (a ring of peaks by province, or tallest first) and Classic (the original skyline) are a tap away under Style, and the choice is remembered. Built from the Europe guide's version; the same code block runs in the USA and New Zealand guides. All 30 parks publish a vertical, so all 30 appear.
 - Dec 2026 — Link previews: description, canonical link to postmillenniumrenaissance.com/parks-ca/, and Open Graph / Twitter tags (EN + FR text, PMR icon), so a shared github.io link shows a title and a line of text instead of a bare URL. Footer links to the US guide's PMR page (EN/FR). Timeline's third milestone now reads 2026 (its park count was already live); footer "Last update" moved to December 2026.
 - Dec 2026 — Road network: NM-68 (Española–Taos) added from OpenStreetMap, so trips from Albuquerque or Santa Fe reach Taos and Angel Fire directly. Earlier: access roads (OpenStreetMap) to two new US parks, Granite Gorge (NH) and Taos Ski Valley (NM); same NA_ROADS as the USA guide.
 - Dec 2026 — Centre Vorlage (Wakefield, QC) added: chairlift-served, Loam Pass. 415 ft / 15 trails from Loam Pass; 20+ km of trails and the lift passes from centrevorlage.ca. The 126 m figure is converted from Loam's 415 ft (no metric figure is published). 30 parks.
@@ -171,7 +177,7 @@ Il est entièrement bilingue (anglais/français), prend en charge l'affichage de
 - Carte Leaflet interactive avec marqueurs colorés par province et regroupement automatique
 - **Mode virée** sur la carte : appuyez sur *Planifier une virée*, tracez votre trajet au doigt ou à la souris, et il s'aligne sur les routes réelles (traversiers compris, donc l'île de Vancouver fonctionne). Les parcs à la distance choisie sont numérotés dans l'ordre du trajet, avec leur repère kilométrique et leur distance du trajet ; cochez jusqu'à 9 arrêts et ouvrez la virée dans Google Maps. Suit les bascules de langue et d'unités.
 - Vue **Stats** : classer les parcs par dénivelé ou distance de sentiers, ou filtrer par badge
-- Vue **Montagne** : choisir des parcs et comparer leur dénivelé sous forme de sommets (noms au survol ou au toucher, brève animation pour un sommet ajouté)
+- Vue **Montagne**, trois styles choisis avec les boutons Style et mémorisés sur l'appareil : **Carte à pics** (par défaut, carte inclinée avec un pic par parc, hauteur = dénivelé ; gros plan C.-B. et Rocheuses, Est du Canada ou tout le Canada, avec curseur d'inclinaison), **Couronne de sommets** (un cercle de sommets regroupés par province d'ouest en est, ou les plus hauts d'abord) et **Classique** (choisir des parcs et comparer leur dénivelé sous forme de sommets, inchangé)
 - Boutons Carte des sentiers et En savoir plus sur chaque fiche
 - Système de 11 badges avec légende rétractable bilingue
 - Filtre par province et barre de recherche

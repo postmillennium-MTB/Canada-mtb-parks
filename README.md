@@ -31,7 +31,7 @@ It is fully bilingual (English/French), supports Metric / Imperial / Both unit d
   - **Spike map** (default): a tilted map with a spike rising from each park, spike height = vertical drop. BC & Rockies close-up, Eastern Canada close-up or all of Canada, with a tilt slider.
   - **Summit crown**: a ring of peaks, one per park, grouped by province from west to east, or sorted tallest first.
   - **Classic**: pick parks and see their vertical drop as a skyline of peaks (the shared peak chart, unchanged).
-  Spike map and Summit crown follow the search and province filter, and draw every park on one shared scale. Their code is the same block in the Canada, USA and New Zealand guides; only the `MV` settings object above it differs.
+  Spike map and Summit crown follow the search and province filter, and draw every park on one shared scale. Their code is the same block in all four PMR park guides (Canada, USA, New Zealand, Europe); only the `MV` settings object above it differs.
   - label style adapts to how many peaks are shown (names under each peak, rotated names, or hover/tap only)
   - hover or keyboard focus floats the park name over its peak; on touch, first tap shows the name and a second tap removes the peak
   - a newly added peak shimmers once
@@ -105,12 +105,55 @@ The badge list and its order live in one place (`BADGE_ORDER` in `index.html`); 
 
 ### Technical notes
 
-- Single HTML file (about 650 KB including the embedded libraries and highway data); no build step, bundler or package manager
+- Single HTML file (about 1 MB including the embedded libraries and highway data); no build step, bundler or package manager
 - Leaflet 1.9.4 and Leaflet.MarkerCluster 1.5.3 embedded inline
 - **Map:** real province, territory, neighbouring-country and lake outlines from Natural Earth (public domain) baked into the file, with city labels that appear as you zoom. No tile server, no outside requests, re-coloured by each theme. (It used OpenStreetMap tiles until November 2026; CARTO before that, until CARTO required an API key.)
-- **Road-trip highways:** `CA_ROADS`, every Canadian road class plus ferries from Natural Earth's public-domain 1:10m roads (~74,000 km in ~28 KB), baked into the file. `tools/build-road-network.py ne_10m_roads out.json 0.01 4 250 CAN` rebuilds it exactly (the USA guide uses the same script). No routing server. Routing never crosses into the US yet; cross-border trips are a known next step.
-- **Mountain tab styles** (Spike map, Summit crown) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in the USA and New Zealand guides. What is Canada's own sits in the `MV` settings object just above it: the map frames (`frames`, in degrees), the land shapes, colours, wording and how a park card opens. Change the shared block in all three guides or none.
+- **Road-trip highways:** `NA_ROADS`, one US + Canada network shared with the USA guide: every Canadian road class plus ferries, US interstates, US routes and Alaska's highways from Natural Earth's public-domain 1:10m roads, plus about 50 park access roads from OpenStreetMap (~344,000 km in ~177 KB), baked into the file. `tools/build-road-network.py` with `0.01 4 250 NA tools/park-access.geojson` rebuilds it exactly, and `tools/install-road-network.py` writes it into both guides. No routing server. Trips cross the border where highways do.
+- **Mountain tab styles** (Spike map, Summit crown) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in all four PMR park guides. What is Canada's own sits in the `MV` settings object just above it: the map frames (`frames`, in degrees), the land shapes, colours, wording and how a park card opens. Change the shared block in all four guides or none; see Sister guides below.
 - Iframe-safe and mobile-first; designed to embed on postmillenniumrenaissance.com and in Pinkbike articles
+
+### Sister guides
+
+This guide is one of four PMR lift-served bike park guides. Each one is its own repo
+with its own single `index.html`, and each links to the other three from the
+"Other bike parks:" flag row under its title.
+
+| Guide | Repo | Live page |
+|---|---|---|
+| USA | `postmillennium-MTB/USA-bike-parks` | postmillenniumrenaissance.com/parks-us/ |
+| Canada | `postmillennium-MTB/Canada-mtb-parks` | postmillenniumrenaissance.com/parks-ca/ |
+| New Zealand | `postmillennium-MTB/kiwi` | postmillenniumrenaissance.com/kiwi/ |
+| Europe | `postmillennium-MTB/euro` | postmillenniumrenaissance.com/euro/ |
+
+Nothing is shared at runtime. These blocks are copied into every guide and must stay
+identical:
+
+- **Mountain tab, Spike map and Summit crown:** everything between
+  `MOUNTAIN TAB STYLES (shared)` and `END MOUNTAIN TAB STYLES`. Each guide sets its own
+  frames, colours, groups and data hooks in the `var MV = {...}` object just above the
+  block, never inside it.
+- **Classic peak chart:** `function renderPeakChart`. Each guide only supplies the items.
+- **"Other bike parks:" flag row:** the styles between `SISTER GUIDES ROW STYLES (shared)`
+  and `END SISTER GUIDES ROW STYLES`, and the markup between `SISTER GUIDES ROW (shared)`
+  and `END SISTER GUIDES ROW`. Each guide sets the five `--sg-*` colours and hides its own
+  flag outside the block. The flags are drawn inline, so they need no image files.
+- **`tools/check-shared.py`**, the script that compares all of the above.
+
+The rule: change a shared block in all four guides or in none. After a change, run
+`python3 -I tools/check-shared.py` from any one repo with the other three cloned next to
+it, or add `--github` to compare what is on GitHub. It prints OK for each block or shows
+the lines that drifted. A new feature that every guide should get belongs in a shared
+block, with the per-guide settings kept outside it.
+
+The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
+folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
+into both pages, and `sync-other-parks.js` copies each country's parks into the other
+guide's road trips.
+
+**Possible later move:** keep one master copy of each shared block and have a small
+script copy it into the four pages before upload. That ends the hand copying, but it adds
+a build step to a workflow that today is "replace `index.html` in GitHub's web UI". Not
+done yet; until then the drift check is the safeguard.
 - No analytics and no data collection; the only external request is Google Fonts
 
 ### Appearance
@@ -137,6 +180,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — "Other bike parks:" row under the title, with flag links to the USA, Europe and New Zealand guides (the same row in all four guides; text in French when the page is). `tools/check-shared.py` added to catch shared code that drifts between the guides.
 - Dec 2026 — Mountain tab: Spike map is now the default (a tilted map of Canada, one spike per park, height = vertical drop; BC & Rockies, Eastern Canada or all of Canada, with a tilt slider). Summit crown (a ring of peaks by province, or tallest first) and Classic (the original skyline) are a tap away under Style, and the choice is remembered. Built from the Europe guide's version; the same code block runs in the USA and New Zealand guides. All 30 parks publish a vertical, so all 30 appear.
 - Dec 2026 — Link previews: description, canonical link to postmillenniumrenaissance.com/parks-ca/, and Open Graph / Twitter tags (EN + FR text, PMR icon), so a shared github.io link shows a title and a line of text instead of a bare URL. Footer links to the US guide's PMR page (EN/FR). Timeline's third milestone now reads 2026 (its park count was already live); footer "Last update" moved to December 2026.
 - Dec 2026 — Road network: NM-68 (Española–Taos) added from OpenStreetMap, so trips from Albuquerque or Santa Fe reach Taos and Angel Fire directly. Earlier: access roads (OpenStreetMap) to two new US parks, Granite Gorge (NH) and Taos Ski Valley (NM); same NA_ROADS as the USA guide.
@@ -165,7 +209,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 Guide HTML interactif en fichier unique répertoriant les parcs de vélo de montagne desservis par remontée mécanique au Canada : parcs accessibles par télésiège, télécabine ou remontée fixe similaire pour le transport des vélos. Il couvre sept provinces et territoires et a été conçu pour le plaidoyer en faveur des sentiers, la recherche touristique et la communauté canadienne du vélo de montagne.
 
-Il est entièrement bilingue (anglais/français), prend en charge l'affichage des unités métriques / impériales / les deux, et est autonome. Seuls les tuiles de la carte et la feuille de style Google Fonts sont chargées depuis le réseau.
+Il est entièrement bilingue (anglais/français), prend en charge l'affichage des unités métriques / impériales / les deux, et est autonome. Seule la feuille de style Google Fonts est chargée depuis le réseau ; la carte est intégrée.
 
 **Portée.** Ici, « parc de vélo » signifie une descente desservie par remontée. Les pumptracks, lignes de dirt jump, parcs d'habiletés et services de navette seulement sont exclus, même si l'exploitant les appelle « parc de vélo ». Le critère : y a-t-il une remontée ? Voir `CLAUDE.md`.
 
@@ -181,7 +225,7 @@ Il est entièrement bilingue (anglais/français), prend en charge l'affichage de
 - Boutons Carte des sentiers et En savoir plus sur chaque fiche
 - Système de 11 badges avec légende rétractable bilingue
 - Filtre par province et barre de recherche
-- Quatre thèmes de couleurs — Boréal, Granit, Érable (sombres) et Alpin (clair, par défaut) — le choix est mémorisé
+- Quatre thèmes de couleurs, chacun nommé d'après un Père de la Confédération : Sir John A. Macdonald (clair, par défaut), Sir George-Étienne Cartier (bleu), George Brown (brun) et Thomas D'Arcy McGee (vert) ; le choix est mémorisé
 
 ### Ouverture
 
@@ -213,10 +257,14 @@ Sites officiels des parcs et stations ; Trailforks ; liste officielle des client
 
 ### Notes techniques
 
-- Fichier HTML unique (environ 650 Ko avec les bibliothèques et les données routières intégrées) ; aucun processus de construction
+- Fichier HTML unique (environ 1 Mo avec les bibliothèques et les données routières intégrées) ; aucun processus de construction
 - **Carte :** contours des provinces, territoires, pays voisins et lacs tirés de Natural Earth (domaine public), intégrés au fichier, avec des noms de villes qui apparaissent au zoom. Aucun serveur de tuiles ni requête externe ; la carte suit chaque thème.
-- **Routes des virées :** `CA_ROADS`, routes et traversiers canadiens tirés des routes 1:10m de Natural Earth (domaine public), intégrés au fichier ; aucun serveur d'itinéraires. Les itinéraires ne passent pas encore par les États-Unis.
-- Aucune analytique ni collecte de données ; seules requêtes externes : tuiles de carte et Google Fonts
+- **Routes des virées :** `NA_ROADS`, un seul réseau États-Unis + Canada partagé avec le guide américain : routes et traversiers canadiens, autoroutes et routes américaines tirés des routes 1:10m de Natural Earth (domaine public), plus une cinquantaine de routes d'accès aux parcs tirées d'OpenStreetMap, intégrés au fichier ; aucun serveur d'itinéraires. Les virées traversent la frontière là où passent les routes.
+- Aucune analytique ni collecte de données ; seule requête externe : Google Fonts
+
+### Guides apparentés
+
+Ce guide est l'un des quatre guides PMR des parcs avec remontée (États-Unis, Canada, Nouvelle-Zélande, Europe), reliés par la rangée « Autres parcs vélo : » sous le titre. Certains blocs de code sont copiés à l'identique dans les quatre pages (vue Montagne, graphique classique, rangée de drapeaux) et doivent le rester : on les modifie dans les quatre guides ou dans aucun, puis on lance `tools/check-shared.py`. Détails dans la section anglaise *Sister guides*.
 
 ### Apparence
 

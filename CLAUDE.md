@@ -9,23 +9,40 @@ the equivalent PMR build-standard skill before making structural changes:
 one file, zero unnecessary dependencies, one contiguous data block, registry
 pattern for anything that repeats, mobile-first, iframe-safe.
 
-## Sibling tool
+## Sister guides (four PMR park guides)
 
-This is one of two twin PMR bike-park guides by the same author, sharing
-the same build standard and the same class of structural bugs but **not**
-the same data schema:
-- **This repo (Canada):** bilingual (EN/FR), park data is a JS array
-  literal (`const PARKS = [...]`).
-- **USA — `postmillennium-MTB/USA-bike-parks`:** English only, park data
-  is authored directly in the HTML as `.park-row` elements, not an array.
+This is one of four PMR lift-served bike park guides by the same author:
+- **USA, `postmillennium-MTB/USA-bike-parks`:** English only; park data is authored in
+  the HTML as `.park-row` elements, not an array.
+- **Canada, `postmillennium-MTB/Canada-mtb-parks`:** bilingual (EN/FR); park data is a JS
+  array literal (`const PARKS = [...]`).
+- **New Zealand, `postmillennium-MTB/kiwi`, and Europe, `postmillennium-MTB/euro`:** both
+  started as copies of the Canada guide (English only, `const PARKS = [...]`, and the code
+  still says "province" for region or country).
 
-If you're fixing a structural/dependency bug (the CARTO tile-provider
-issue below is exactly this kind — it hit both repos identically) or
-introducing a new maintenance convention (e.g. how closures are tracked),
-check whether the USA repo has the same problem or would benefit from the
-same fix. The two repos share no code, so nothing here propagates there
-automatically. That repo isn't attached to your session by default — use
-`add_repo` (or ask Jon) before assuming its current state.
+The USA and Canada guides also share the cross-border road-trip engine and data
+(see "Road-trip mode" and "Park sync between the two guides" below);
+those are twin copies between those two guides only.
+
+They are separate single-file pages, so nothing is shared at runtime. A few blocks are
+**copied byte-for-byte into all four** and must stay that way:
+- the Mountain tab's Spike map and Summit crown (`MOUNTAIN TAB STYLES (shared)` to
+  `END MOUNTAIN TAB STYLES`; per-guide settings live in `var MV = {...}` just above it);
+- the Classic chart, `function renderPeakChart`;
+- the "Other bike parks:" flag row (`SISTER GUIDES ROW STYLES (shared)` and
+  `SISTER GUIDES ROW (shared)`; per-guide `--sg-*` colours and the line that hides the
+  guide's own flag sit outside the blocks);
+- `tools/check-shared.py`.
+
+**Rule: change a shared block in all four guides or in none.** After a change, run
+`python3 -I tools/check-shared.py` (with the other three repos cloned next to this one, or
+with `--github`) and don't push until it prints OK for every block. A new feature that all
+four guides should get goes in a shared block, with anything guide-specific kept in that
+guide's settings outside it. A structural or dependency bug (the CARTO tile-provider issue
+below hit two guides identically) should be checked in all four. The other repos aren't
+attached to your session by default; use `add_repo` (or ask Jon) before assuming their
+current state. The README's "Sister guides" section says the same for humans, including the
+possible later move to one master copy plus a copy script (not done yet).
 
 ## Scope: what counts as a "bike park" here
 
@@ -295,11 +312,11 @@ this line, word for word:
    it, it reproduces the shipped `NA_ROADS` exactly. If either doesn't match, stop and report;
    don't push a mismatched road network.
 
-## Mountain chart and page texture (shared with the USA guide)
+## Mountain chart and page texture (Mountain blocks shared with all four guides)
 
 - **Mountain tab = `renderPeakChart`** (search `PEAK CHART`; styles are the
-  `.pk-*` rules). It is a **twin copy**: the same block, byte-for-byte, sits in
-  the USA repo. Fix or tune it in one, make the same change in the other. Each
+  `.pk-*` rules). It is a **shared copy**: the same function, byte-for-byte, sits in
+  all four park guides (see "Sister guides" above). Fix or tune it in all four. Each
   repo only supplies a small "park → item" function (`drawMountainStage` /
   `drawMtnStage`) and a few `--pk-*` theme variables. It draws SVG at 1:1 pixel
   scale (never shrunk to fit) and picks a label style from the pixel width per
@@ -311,8 +328,9 @@ this line, word for word:
   styles are the `.mv-*` rules). The Mountain tab opens on the Spike map; a Style
   setting at the top switches to Summit crown or back to Classic (the
   `renderPeakChart` chart above), and the choice is remembered on the device. This
-  block is a **triplet copy**: the same code, byte-for-byte, sits in the USA, Canada and
-  New Zealand guides. Fix it in one, copy the whole block to the other two. Everything
+  block is a **shared copy**: the same code, byte-for-byte, sits in the USA, Canada, New
+  Zealand and Europe guides. Fix it in one, copy the whole block to the other three, then
+  run `tools/check-shared.py`. Everything
   that differs per guide (map frames, land shapes, region colours, wording, how a park
   card opens) lives in the `var MV = {...}` settings object just above the block. Only
   parks with a published vertical drop appear, on one scale set by the guide's tallest

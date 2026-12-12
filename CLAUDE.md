@@ -44,6 +44,13 @@ attached to your session by default; use `add_repo` (or ask Jon) before assuming
 current state. The README's "Sister guides" section says the same for humans, including the
 possible later move to one master copy plus a copy script (not done yet).
 
+**Same inclusion rule in all four guides:** a lift (chairlift, gondola, cable car or
+funicular) carries bikes up to dedicated downhill trails; drag lifts count with the Surface
+Lift badge; shuttle-only riding, pump tracks and skills parks are out. Funiculars were
+added to the stated rule in December 2026 at Jon's request (they always counted in
+practice: Johnstown in the USA guide, Pic du Jer, Góra Żar, Beatenberg and Magglingen in
+Europe). Change the wording in all four pages, READMEs and CLAUDE.md files together.
+
 ## Scope: what counts as a "bike park" here
 
 "Bike park" is an overloaded term in the industry. Many facilities that
@@ -53,8 +60,14 @@ jump lines, no lift) is the canonical example. This guide's definition is
 narrower:
 
 > A "bike park" here means **lift-access, downhill-oriented mountain bike
-> riding** — a chairlift, gondola, or similar fixed lift carries riders
-> (and usually bikes) uphill so they can ride trails back down.
+> riding** — a chairlift, gondola, funicular, or similar fixed lift carries
+> riders (and usually bikes) uphill so they can ride dedicated downhill trails
+> back down.
+
+A funicular counts when it carries bikes up and dedicated downhill trails start
+at the top (Johnstown's Inclined Plane Trails in the USA guide is the example).
+A funicular or tram that only moves riders between town streets, with no
+downhill trails at the top, doesn't.
 
 Explicitly excluded, even when the operator's own marketing says "bike
 park":
@@ -68,7 +81,8 @@ park":
 
 This is already Canada's stated policy — see the footer copy
 (`footerNote` in the `T` translations, both `en`/`fr`): "Inclusion requires
-chairlift or gondola access for bikes; shuttle-only parks excluded." This
+chairlift, gondola or funicular access for bikes, with dedicated downhill
+trails to ride back down; shuttle-only parks excluded." This
 section exists so the *reasoning*, not just the rule, survives: when
 vetting a "new park" candidate (see Recurring maintenance below), the test
 is always "is there a lift," never "does the operator call it a bike

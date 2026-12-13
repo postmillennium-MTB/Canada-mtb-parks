@@ -21,7 +21,7 @@ It is fully bilingual (English/French), supports Metric / Imperial / Both unit d
 
 ### Features
 
-- Province-by-province accordion with park cards: vertical, trails, season, lift type, badges
+- Province-by-province accordion with park cards: vertical, trails, season, lift type, badges, and the province's or territory's flag in the bottom-right corner
 - French/English toggle: UI strings, park notes and badge labels all switch
 - Metric / Imperial / Both unit toggle (both figures are stored, never converted, so published numbers aren't distorted by rounding)
 - Interactive Leaflet map with province-coloured markers and clustering
@@ -187,6 +187,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — Each park card shows its province's or territory's flag in the bottom-right corner, 36 px tall like the country badges in the Europe guide. The seven flags are the current official ones from Wikimedia Commons, stored inside the page as small WebP images in `FLAGS` (just above `PROVINCES`), so nothing is loaded from the network. They add about 29 KB.
 - Dec 2026 — Inclusion rule now names funiculars: "chairlift, gondola or funicular access for bikes, with dedicated downhill trails to ride back down" (footer, EN/FR; same rule in all four guides). No Canadian park was left out for having a funicular, so the park list is unchanged.
 - Dec 2026 — "Other bike parks:" row under the title, with flag links to the USA, Europe and New Zealand guides (the same row in all four guides; text in French when the page is). `tools/check-shared.py` added to catch shared code that drifts between the guides.
 - Dec 2026 — Mountain tab: Spike map is now the default (a tilted map of Canada, one spike per park, height = vertical drop; BC & Rockies, Eastern Canada or all of Canada, with a tilt slider). Summit crown (a ring of peaks by province, or tallest first) and Classic (the original skyline) are a tap away under Style, and the choice is remembered. Built from the Europe guide's version; the same code block runs in the USA and New Zealand guides. All 30 parks publish a vertical, so all 30 appear.
@@ -223,7 +224,7 @@ Il est entièrement bilingue (anglais/français), prend en charge l'affichage de
 
 ### Fonctionnalités
 
-- Affichage en accordéon par province avec fiches de parc (dénivelé, sentiers, saison, remontée, badges)
+- Affichage en accordéon par province avec fiches de parc (dénivelé, sentiers, saison, remontée, badges) et le drapeau de la province ou du territoire dans le coin inférieur droit
 - Bascule français/anglais — interface, descriptions et libellés de badges
 - Bascule d'unités métrique / impérial / les deux
 - Carte Leaflet interactive avec marqueurs colorés par province et regroupement automatique

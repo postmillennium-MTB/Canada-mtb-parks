@@ -1206,15 +1206,16 @@ details summary::-webkit-details-marker { display: none; }
    Same in all four park guides; tools/check-shared.py compares the copies.
    Colours come from five --sg-* settings that each guide defines outside
    this block, so the row matches that guide's palette and themes. */
-.sg-row{position:relative;z-index:1;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;
-  background:var(--sg-bg);border:1px solid var(--sg-border);border-radius:8px;padding:5px 8px 5px 14px;
-  font-size:.8rem;font-weight:700;line-height:1.45;color:var(--sg-text)}
-.sg-label{margin-right:2px}
-.sg-flag{display:inline-flex;padding:4px;border-radius:5px;line-height:0;transition:background .15s,transform .15s}
-.sg-flag svg{display:block;width:30px;height:20px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.sg-row{position:relative;z-index:1;display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;
+  background:var(--sg-bg);border:1px solid var(--sg-border);border-radius:6px;padding:1px 4px 1px 9px;
+  font-size:.7rem;font-weight:600;line-height:1.3;color:var(--sg-text)}
+.sg-label{margin-right:1px}
+.sg-flag{position:relative;display:inline-flex;padding:3px;border-radius:4px;line-height:0;transition:background .15s,transform .15s}
+.sg-flag svg{display:block;width:18px;height:12px;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .sg-flag:hover{background:var(--sg-hover-bg);transform:translateY(-1px)}
 .sg-flag:focus-visible{outline:2px solid var(--sg-focus);outline-offset:1px}
-@media (pointer:coarse){.sg-flag{padding:10px 6px}}
+/* small to look at, but a larger invisible tap area on touch screens */
+@media (pointer:coarse){.sg-flag::after{content:"";position:absolute;inset:-6px -2px}}
 @media (prefers-reduced-motion:reduce){.sg-flag,.sg-flag:hover{transition:none;transform:none}}
 @media print{.sg-row{display:none}}
 /* ═══ END SISTER GUIDES ROW STYLES ═════════════════════════════════════════ */

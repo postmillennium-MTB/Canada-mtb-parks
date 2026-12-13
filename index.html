@@ -1909,6 +1909,12 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
 .mv-stage { position: relative; margin-bottom: 0.8rem; }
 .mv-stage svg { display: block; width: 100%; height: auto; }
 .mv-stage.mv-spikes svg { border-radius: var(--r-lg); background: var(--map-water); border: 1px solid var(--border); touch-action: pan-y; }
+/* zoomed in, one finger (or the mouse) drags the map instead of scrolling the page */
+.mv-stage.mv-spikes.mv-zoomed svg { touch-action: none; cursor: grab; }
+.mv-stage.mv-spikes.mv-zoomed svg:active { cursor: grabbing; }
+.mv-zoom .mv-zoom-pm { font-size: 1.05rem; min-width: 40px; padding: 0 10px; }
+.mv-zoom button:disabled { opacity: 0.45; cursor: default; }
+.mv-zoom button:disabled:hover { background: none; color: var(--text-dim); }
 .mv-stage.mv-crown { max-width: 620px; margin-left: auto; margin-right: auto; }
 .mv-stage svg text { font-family: var(--font-b); }
 .mv-hit { fill: transparent; cursor: pointer; }
@@ -2435,7 +2441,11 @@ const T = {
     mountainStyleClassic: 'Classic',
     spikeTilt: 'Tilt',
     spikeAria: 'Tilted map of Canada with a spike rising from each park; spike height is the park’s vertical drop',
-    spikeTap: 'Tap a spike to see its park. Taller spikes are bigger descents.',
+    spikeTap: 'Tap a spike to see its park. Taller spikes are bigger descents. Pinch, or use + and −, to zoom in.',
+    spikeZoom: 'Zoom',
+    spikeZoomIn: 'Zoom in',
+    spikeZoomOut: 'Zoom out',
+    spikeZoomReset: 'Reset',
     crownGeo: 'By province',
     crownTall: 'Tallest first',
     crownAria: 'Circle of peaks, one per park, grouped by province from west to east; peak length is the park’s vertical drop',
@@ -2582,7 +2592,11 @@ const T = {
     mountainStyleClassic: 'Classique',
     spikeTilt: 'Inclinaison',
     spikeAria: 'Carte inclinée du Canada avec un pic sur chaque parc; la hauteur du pic est le dénivelé du parc',
-    spikeTap: 'Touchez un pic pour voir son parc. Plus le pic est haut, plus la descente est grande.',
+    spikeTap: 'Touchez un pic pour voir son parc. Plus le pic est haut, plus la descente est grande. Pincez, ou utilisez + et −, pour zoomer.',
+    spikeZoom: 'Zoom',
+    spikeZoomIn: 'Zoom avant',
+    spikeZoomOut: 'Zoom arrière',
+    spikeZoomReset: 'Réinitialiser',
     crownGeo: 'Par province',
     crownTall: 'Les plus hauts d’abord',
     crownAria: 'Cercle de sommets, un par parc, regroupés par province d’ouest en est; la longueur du sommet est le dénivelé du parc',
@@ -3965,6 +3979,10 @@ try {
 var mvSel = null;                 // id (as text) of the park picked in the spike map or crown
 var mvFrame = MV.startFrame || MV.frames[0].key;   // spike map frame; the last frame in MV.frames is the widest
 var mvTilt = 58;                  // spike map tilt, degrees (25–75)
+/* spike map zoom: scale k (1 = whole frame, up to MV_ZOOM_MAX) and the view's centre on
+   the ground, as shares of the frame across (u) and down (v); frame = the frame it belongs to */
+var mvZoom = { k: 1, u: 0.5, v: 0.5, frame: null };
+var MV_ZOOM_MAX = 8;
 var mvCrownMode = 'geo';          // crown: 'geo' by group west to east, 'tall' tallest first
 var FT_PER_M = 3.28084;
 
@@ -4003,7 +4021,7 @@ function setMountainStyle(style) {
   var btn = document.querySelector('.mv-stylebar button[aria-pressed="true"]');
   if (btn) btn.focus();
 }
-function setSpikeFrame(f) { mvFrame = f; MV.rerender(); }
+function setSpikeFrame(f) { mvFrame = f; mvZoomReset(); MV.rerender(); }
 function setCrownMode(m) { mvCrownMode = m; MV.rerender(); }
 
 /* When the search or filter leaves no park inside the frame picked, the spike
@@ -4030,6 +4048,11 @@ function renderMountainViz(container) {
       + '</span>'
       + '<label class="mv-tilt">' + tx.spikeTilt
       + ' <input type="range" id="mv-tilt" min="25" max="75" value="' + mvTilt + '"></label>'
+      + '<span class="mv-seg mv-zoom" role="group" aria-label="' + mvEsc(tx.spikeZoom) + '">'
+      + '<button type="button" class="mv-zoom-pm" id="mv-zoom-out" aria-label="' + mvEsc(tx.spikeZoomOut) + '" onclick="mvZoomBy(0.5)">\u2212</button>'
+      + '<button type="button" class="mv-zoom-pm" id="mv-zoom-in" aria-label="' + mvEsc(tx.spikeZoomIn) + '" onclick="mvZoomBy(2)">+</button>'
+      + '<button type="button" id="mv-zoom-reset" onclick="mvZoomReset(true)">' + tx.spikeZoomReset + '</button>'
+      + '</span>'
       + '</div>';
   } else {
     controls = '<div class="mv-controls">'
@@ -4052,7 +4075,9 @@ function renderMountainViz(container) {
   if (tilt) tilt.addEventListener('input', function() { mvTilt = +tilt.value; drawMountainViz(); });
   if (!container._mvBound) {
     container._mvBound = true;
+    mvBindZoom(container);
     container.addEventListener('click', function(e) {
+      if (Date.now() - (container._mvDragAt || 0) < 400) return;   // the end of a drag or pinch, not a tap
       var t = e.target.closest ? e.target.closest('.mv-hit') : null;
       if (t) mvPick(t.getAttribute('data-id'));
       var o = e.target.closest ? e.target.closest('.mv-open-btn') : null;
@@ -4089,7 +4114,11 @@ function drawMountainViz() {
   if (mountainStyle === 'spikes') drawSpikeMap(svg, parks, sel);
   else drawSummitCrown(svg, parks, sel);
   var stage = document.getElementById('mv-stage');
-  if (stage) stage._mvW = stage.clientWidth;
+  if (stage) {
+    stage._mvW = stage.clientWidth;
+    stage.classList.toggle('mv-zoomed', mountainStyle === 'spikes' && mvZoom.k > 1);
+  }
+  mvZoomButtons();
 
   var tx = MV.tx(), info = document.getElementById('mv-info');
   if (!info) return;
@@ -4131,6 +4160,7 @@ function mvRings() {
 
 function drawSpikeMap(svg, parks, sel) {
   var f = mvFrameDef(spikeFrameKey(parks)), close = f !== MV.frames[MV.frames.length - 1];
+  if (mvZoom.frame !== f.key) { mvZoomReset(); mvZoom.frame = f.key; }
   var stage = svg.parentNode;
   var W = Math.max(stage.clientWidth || 0, 320), t = mvTilt * Math.PI / 180;
   var kx = Math.cos((f.y0 + f.y1) / 2 * Math.PI / 180);
@@ -4141,20 +4171,30 @@ function drawSpikeMap(svg, parks, sel) {
   var vis = parks.filter(function(p) { return mvInFrame(p, f); });
   var head = Math.max.apply(null, [34].concat(vis.map(function(p) { return MV.vertM(p) * K - (f.y1 - p.coords[0]) * sx * ct; }))) + 30;
   var H = Math.round(head + groundH + pad);
-  function X(lon) { return pad + (lon - f.x0) * kx * sx; }
-  function Y(lat) { return head + (f.y1 - lat) * sx * ct; }
+  /* Zoom scales the ground by k about the view's centre. Spike heights (the scale),
+     spike widths and labels keep their size, so a crowded cluster spreads apart. */
+  var geo = svg._mvGeo = { W: W, H: H, pad: pad, head: head, groundH: groundH };
+  var vc = mvCentre(geo);
+  mvSetCentre(geo, vc[0], vc[1], mvZoom.k);
+  vc = mvCentre(geo);
+  var k = mvZoom.k;
+  function X(lon) { return (pad + (lon - f.x0) * kx * sx - vc[0]) * k + W / 2; }
+  function Y(lat) { return (head + (f.y1 - lat) * sx * ct - vc[1]) * k + H / 2; }
   function n(v) { return v.toFixed(1); }
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  /* the part of the frame in view, in degrees, to skip land outside it */
+  var vx0 = f.x0 + (vc[0] - W / (2 * k) - pad) / (kx * sx), vx1 = f.x0 + (vc[0] + W / (2 * k) - pad) / (kx * sx);
+  var vy1 = f.y1 - (vc[1] - H / (2 * k) - head) / (sx * ct), vy0 = f.y1 - (vc[1] + H / (2 * k) - head) / (sx * ct);
 
   var o = '<defs><clipPath id="mv-clip"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs>'
-    + '<g clip-path="url(#mv-clip)"><rect width="' + W + '" height="' + H + '" fill="var(--map-water)"/>';
+    + '<g clip-path="url(#mv-clip)"><rect width="' + W + '" height="' + H + '" fill="var(--map-water)"/><g id="mv-zg">';
   /* land, one path per layer, in the order MV.layers lists them (lakes last, on top) */
   var paths = {};
   MV.layers.forEach(function(l) { paths[l.k] = ''; });
   mvRings().forEach(function(r) {
     var b = r.b;
     if (paths[r.k] == null) return;
-    if (b[1] < f.x0 - 2 || b[0] > f.x1 + 2 || b[3] < f.y0 - 2 || b[2] > f.y1 + 2) return;
+    if (b[1] < Math.max(f.x0, vx0) - 1 || b[0] > Math.min(f.x1, vx1) + 1 || b[3] < Math.max(f.y0, vy0) - 1 || b[2] > Math.min(f.y1, vy1) + 1) return;
     paths[r.k] += 'M' + r.ring.map(function(pt) { return n(X(pt[0])) + ',' + n(Y(pt[1])); }).join('L') + 'Z';
   });
   MV.layers.forEach(function(l) {
@@ -4163,11 +4203,18 @@ function drawSpikeMap(svg, parks, sel) {
 
   /* spikes, back (north) to front (south) */
   vis.sort(function(a, b) { return b.coords[0] - a.coords[0]; });
-  var w = close ? Math.max(4, W / 150) : Math.max(3, W / 230);
+  var w = (close ? Math.max(4, W / 150) : Math.max(3, W / 230)) * Math.min(Math.sqrt(k), 1.8);
+  /* zoomed in, only the spikes in view are drawn (and labelled, and tappable) */
+  vis = vis.filter(function(p) {
+    var x = X(p.coords[1]), y = Y(p.coords[0]);
+    return x > -20 && x < W + 20 && y > -10 && y - Math.max(MV.vertM(p) * K, 3) < H + 10;
+  });
   var hits = '';
+  svg._mvSelPt = null;
   vis.forEach(function(p) {
     var x = X(p.coords[1]), y = Y(p.coords[0]), h = Math.max(MV.vertM(p) * K, 3), c = MV.color(p);
     var on = sel === p, dim = sel && !on;
+    if (on) svg._mvSelPt = [x, y];
     var L = n(x - w) + ',' + n(y), T0 = n(x) + ',' + n(y - h), B = n(x) + ',' + n(y + w * ct * 0.6), R = n(x + w) + ',' + n(y);
     o += '<g opacity="' + (dim ? 0.55 : 1) + '">'
       + '<ellipse cx="' + n(x) + '" cy="' + n(y) + '" rx="' + n(w * 1.6) + '" ry="' + n(w * 1.6 * ct) + '" fill="#000" opacity=".18"/>'
@@ -4183,7 +4230,8 @@ function drawSpikeMap(svg, parks, sel) {
   });
 
   /* value labels: the tallest few plus the picked park, skipped where they'd overlap */
-  var tops = vis.slice().sort(function(a, b) { return MV.vertM(b) - MV.vertM(a); }).slice(0, close ? 4 : 3);
+  var tops = vis.slice().sort(function(a, b) { return MV.vertM(b) - MV.vertM(a); })
+    .slice(0, (close ? 4 : 3) + 2 * Math.round(Math.log(k) / Math.LN2));
   var order = vis.slice().sort(function(a, b) { return ((b === sel) - (a === sel)) || (MV.vertM(b) - MV.vertM(a)); });
   var boxes = [], labels = '';
   order.forEach(function(p) {
@@ -4207,11 +4255,157 @@ function drawSpikeMap(svg, parks, sel) {
     if (hit < best) { best = hit; bx = c[0]; by = c[1]; }
   });
   var scaleTxt = sv.toLocaleString('en') + (imp ? ' ft' : ' m');
-  o += '<g aria-hidden="true">'
+  var scale = '<g aria-hidden="true" pointer-events="none">'
     + '<rect x="' + n(bx - 6) + '" y="' + n(by - 6) + '" width="80" height="' + n(sh + 12) + '" rx="6" fill="var(--map-water)" opacity=".85"/>'
     + '<path d="M' + n(bx - 4) + ',' + n(by) + 'H' + n(bx + 4) + 'M' + n(bx) + ',' + n(by) + 'V' + n(by + sh) + 'M' + n(bx - 4) + ',' + n(by + sh) + 'H' + n(bx + 4) + '" stroke="var(--text)" stroke-width="1.5" fill="none"/>'
     + '<text x="' + n(bx + 8) + '" y="' + n(by + sh / 2 + 4) + '" font-size="12" fill="var(--text)">' + scaleTxt + '</text></g>';
-  svg.innerHTML = o + labels + hits + '</g>';
+  svg.innerHTML = o + labels + hits + '</g>' + scale + '</g>';
+}
+
+/* ── Spike map zoom ──
+   Pinch or drag on a touch screen (one finger drags only once zoomed in, so the
+   page still scrolls), drag with a mouse once zoomed in, Ctrl + scroll or a
+   trackpad pinch, or the − / + / Reset buttons. During a gesture the drawing is
+   only moved and scaled (#mv-zg); it is redrawn when the gesture ends.
+   Positions are in drawing units of the unzoomed map (svg._mvGeo). */
+function mvCentre(g) { return [g.pad + mvZoom.u * (g.W - 2 * g.pad), g.head + mvZoom.v * g.groundH]; }
+function mvSetCentre(g, cx, cy, k) {
+  k = Math.max(1, Math.min(MV_ZOOM_MAX, k));
+  var hw = g.W / (2 * k), hh = g.H / (2 * k);
+  cx = Math.max(hw, Math.min(g.W - hw, cx));
+  cy = Math.max(hh, Math.min(g.H - hh, cy));
+  mvZoom.k = k;
+  mvZoom.u = (cx - g.pad) / (g.W - 2 * g.pad);
+  mvZoom.v = (cy - g.head) / g.groundH;
+}
+/* zoom to k2, keeping the point (px, py) on screen fixed; k1 and c1 = the view it is measured in */
+function mvZoomAt(g, px, py, k2, k1, c1) {
+  var gx = (px - g.W / 2) / k1 + c1[0], gy = (py - g.H / 2) / k1 + c1[1];
+  k2 = Math.max(1, Math.min(MV_ZOOM_MAX, k2));
+  mvSetCentre(g, gx - (px - g.W / 2) / k2, gy - (py - g.H / 2) / k2, k2);
+}
+/* the buttons zoom about the picked spike's base when one is picked and in view, else the middle */
+function mvZoomBy(m) {
+  var svg = document.getElementById('mv-svg');
+  if (!svg || !svg._mvGeo) return;
+  var g = svg._mvGeo, pt = svg._mvSelPt || [g.W / 2, g.H / 2];
+  mvZoomAt(g, pt[0], pt[1], mvZoom.k * m, mvZoom.k, mvCentre(g));
+  drawMountainViz();
+}
+function mvZoomReset(draw) {
+  mvZoom.k = 1; mvZoom.u = 0.5; mvZoom.v = 0.5;
+  if (draw) drawMountainViz();
+}
+function mvZoomButtons() {
+  var a = document.getElementById('mv-zoom-out'), b = document.getElementById('mv-zoom-in'), r = document.getElementById('mv-zoom-reset');
+  if (a) a.disabled = mvZoom.k <= 1;
+  if (b) b.disabled = mvZoom.k >= MV_ZOOM_MAX;
+  if (r) r.disabled = mvZoom.k <= 1;
+}
+
+function mvBindZoom(container) {
+  var live = null;   // the gesture: svg, view it was drawn at (k0, c0), anchor view (k, c) and points
+  var wheelTimer = null;
+  function target(e) {
+    var svg = document.getElementById('mv-svg');
+    return svg && svg._mvGeo && mountainStyle === 'spikes' && svg.contains(e.target) ? svg : null;
+  }
+  function local(svg, x, y) {
+    var r = svg.getBoundingClientRect(), g = svg._mvGeo;
+    return [(x - r.left) * g.W / (r.width || g.W), (y - r.top) * g.H / (r.height || g.H)];
+  }
+  function touchPts(svg, list) {
+    var a = [];
+    for (var i = 0; i < list.length && i < 2; i++) a.push(local(svg, list[i].clientX, list[i].clientY));
+    return a;
+  }
+  function start(svg) {
+    if (live && live.svg === svg) return;
+    var g = svg._mvGeo;
+    live = { svg: svg, k0: mvZoom.k, c0: mvCentre(g), moved: false };
+  }
+  function anchor(pts, client) {   // a new finger count or a new drag: measure from here
+    live.k = mvZoom.k; live.c = mvCentre(live.svg._mvGeo); live.pts = pts; live.client = client;
+  }
+  function preview() {
+    var g = live.svg._mvGeo, zg = live.svg.querySelector('#mv-zg'), c = mvCentre(g), s = mvZoom.k / live.k0;
+    if (!zg) return;
+    var tx = g.W / 2 * (1 - s) + (live.c0[0] - c[0]) * mvZoom.k, ty = g.H / 2 * (1 - s) + (live.c0[1] - c[1]) * mvZoom.k;
+    zg.setAttribute('transform', 'matrix(' + s.toFixed(4) + ' 0 0 ' + s.toFixed(4) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')');
+  }
+  function move(pts) {
+    var g = live.svg._mvGeo, p0 = live.pts, k2 = live.k, a0, a1;
+    if (pts.length > 1 && p0.length > 1) {
+      var d0 = Math.hypot(p0[0][0] - p0[1][0], p0[0][1] - p0[1][1]), d1 = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+      if (d0 > 8) k2 = live.k * d1 / d0;
+      a0 = [(p0[0][0] + p0[1][0]) / 2, (p0[0][1] + p0[1][1]) / 2];
+      a1 = [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2];
+    } else { a0 = p0[0]; a1 = pts[0]; }
+    /* the ground point under a0 when the anchor was set moves to a1 */
+    var gx = (a0[0] - g.W / 2) / live.k + live.c[0], gy = (a0[1] - g.H / 2) / live.k + live.c[1];
+    k2 = Math.max(1, Math.min(MV_ZOOM_MAX, k2));
+    mvSetCentre(g, gx - (a1[0] - g.W / 2) / k2, gy - (a1[1] - g.H / 2) / k2, k2);
+    preview();
+  }
+  function finish() {
+    if (!live) return;
+    var moved = live.moved;
+    live = null;
+    if (moved) { container._mvDragAt = Date.now(); drawMountainViz(); }
+  }
+
+  container.addEventListener('touchstart', function(e) {
+    var svg = target(e);
+    if (!svg) return;
+    start(svg);
+    anchor(touchPts(svg, e.touches), [e.touches[0].clientX, e.touches[0].clientY]);
+  }, { passive: true });
+  container.addEventListener('touchmove', function(e) {
+    if (!live) return;
+    /* one finger on the whole frame scrolls the page, as before */
+    if (e.touches.length < 2 && live.k <= 1) return;
+    if (!live.moved && e.touches.length < 2
+        && Math.hypot(e.touches[0].clientX - live.client[0], e.touches[0].clientY - live.client[1]) < 6) return;
+    if (e.cancelable) e.preventDefault();
+    live.moved = true;
+    move(touchPts(live.svg, e.touches));
+  }, { passive: false });
+  function touchEnd(e) {
+    if (!live) return;
+    if (e.touches.length) anchor(touchPts(live.svg, e.touches), [e.touches[0].clientX, e.touches[0].clientY]);
+    else finish();
+  }
+  container.addEventListener('touchend', touchEnd);
+  container.addEventListener('touchcancel', touchEnd);
+
+  container.addEventListener('mousedown', function(e) {
+    var svg = target(e);
+    if (!svg || e.button !== 0 || mvZoom.k <= 1) return;
+    start(svg);
+    anchor([local(svg, e.clientX, e.clientY)], [e.clientX, e.clientY]);
+    live.mouse = true;
+  });
+  window.addEventListener('mousemove', function(e) {
+    if (!live || !live.mouse) return;
+    if (!live.moved && Math.hypot(e.clientX - live.client[0], e.clientY - live.client[1]) < 4) return;
+    e.preventDefault();
+    live.moved = true;
+    move([local(live.svg, e.clientX, e.clientY)]);
+  });
+  window.addEventListener('mouseup', function() { if (live && live.mouse) finish(); });
+
+  container.addEventListener('wheel', function(e) {
+    var svg = target(e);
+    if (!svg || !(e.ctrlKey || e.metaKey)) return;   // a plain scroll still scrolls the page
+    e.preventDefault();
+    start(svg);
+    live.moved = true;
+    var g = svg._mvGeo, p = local(svg, e.clientX, e.clientY), dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    mvZoomAt(g, p[0], p[1], mvZoom.k * Math.exp(-dy * 0.006), mvZoom.k, mvCentre(g));
+    preview();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(finish, 180);
+  }, { passive: false });
 }
 
 /* Crown: inside a group, tallest in the middle, so each group reads as one mountain. */

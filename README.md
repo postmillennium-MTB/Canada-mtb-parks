@@ -25,6 +25,7 @@ It is fully bilingual (English/French), supports Metric / Imperial / Both unit d
 - French/English toggle: UI strings, park notes and badge labels all switch
 - Metric / Imperial / Both unit toggle (both figures are stored, never converted, so published numbers aren't distorted by rounding)
 - Interactive Leaflet map with province-coloured markers and clustering
+- **Card buttons**, the same three the Patent Atlas and Europe guide cards carry: a heart to save the park to Favorites (kept in this browser only, under `pmr-ca-parks-favorites`), share (copies a link that opens the guide at that park's card, `#park=<slug>`, plus `&lang=fr` when the guide is in French) and copy (copies the park's name, town, vertical and trails, with the link). Once a park is saved, a **Favorites** button appears beside the province menu and shows only the saved parks.
 - **Road-trip mode** on the map: press *Plan a road trip*, draw your route with a finger or mouse, and it snaps to real highways (ferries included, so Vancouver Island works). Parks within a chosen distance are numbered in travel order with their km marker and how far off the route they sit; tick up to 9 as stops and open the trip in Google Maps. A loop drawn back to its start is planned as a round trip. Follows the language and units toggles.
 - **Stats** view: rank all parks by vertical drop or trail distance, or filter by badge
 - **Mountain** view, three styles picked with the Style buttons and remembered on the device:

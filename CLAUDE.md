@@ -101,6 +101,9 @@ not git. That means:
 
 ## Where things live (search for these markers, line numbers shift)
 
+- **Links into the guide:** the PMR page forwards only the `#hash` to the iframe, so card links
+  carry their settings there: `#park=<slug>` opens a card (`applyHash()`), `&lang=fr` picks French. Park slugs are
+  therefore public link targets (and the Favorites keys): don't rename one without keeping the old one working.
 - `const PARKS = [` — the single source of truth. One object per park:
   `id`, `slug`, `province` (must match a `PROVINCES` code), `coords`,
   `vertM`/`vertFt` (both stored, never converted, so published figures

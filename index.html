@@ -1446,6 +1446,39 @@ details[open] .prov-chevron { transform: rotate(180deg); }
   color: var(--text); line-height: 1.25;
 }
 .card-city { font-size: 0.78rem; color: var(--text-muted); margin-top: 1px; }
+/* Card header: name and town on the left, then the favorite / share / copy buttons, the same
+   three the Patent Atlas and Europe guide cards carry. Share copies a link that opens the guide
+   at this card; copy puts the park's name, town, vertical and trails on the clipboard. */
+.card-head { display: flex; align-items: flex-start; gap: 0.5rem; }
+.card-head-text { flex: 1; min-width: 0; }
+.card-actions { display: flex; gap: 4px; flex: 0 0 auto; margin: -3px -4px 0 0; }
+.card-icon-btn {
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg-raised); color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.card-icon-btn:hover { color: var(--gold); border-color: var(--gold-dim); }
+.card-icon-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.card-icon-btn svg { width: 15px; height: 15px; pointer-events: none; }
+/* a favorite stays tinted; "copied" is a brief flash */
+.card-icon-btn.is-fav { color: var(--gold); border-color: var(--gold); }
+.card-icon-btn.copied { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+@keyframes heartPop { 0% { transform: scale(1); } 35% { transform: scale(1.3); } 60% { transform: scale(0.9); } 100% { transform: scale(1); } }
+.card-fav-btn.fav-pop svg { animation: heartPop 0.35s ease; }
+@media (pointer: coarse) { .card-icon-btn { width: 36px; height: 36px; } }
+@media print { .card-actions { display: none; } }
+/* Favorites filter: shows once a park is saved, beside the region menu */
+.fav-filter-btn:not([hidden]) {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--r);
+  padding: 8px 12px; color: var(--text); font-family: var(--font-b); font-size: 0.88rem; cursor: pointer;
+}
+.fav-filter-btn svg { width: 15px; height: 15px; color: var(--gold); flex: 0 0 auto; }
+.fav-filter-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.fav-filter-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.fav-filter-btn.fav-in { animation: heartPop 0.45s ease; }
+@media (pointer: coarse) { .fav-filter-btn:not([hidden]) { min-height: 44px; } }
 
 .card-stats {
   display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 0.75rem;
@@ -2145,7 +2178,7 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
     </select>
     <button class="lang-btn" id="lang-btn" aria-label="Switch language">FR</button>
     <div class="share-wrap">
-      <button type="button" class="lang-btn share-btn" id="share-btn" aria-label="Share this guide"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
+      <button type="button" class="lang-btn share-btn" id="share-btn" aria-label="Share this guide"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></button>
       <div class="share-status" id="share-status" role="status" aria-live="polite" hidden></div>
     </div>
     <a class="pmr-link" href="https://www.postmillenniumrenaissance.com" target="_top" rel="noopener"
@@ -2230,7 +2263,9 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
     <select class="province-select" id="prov-filter">
       <option value="">All Provinces</option>
     </select>
+    <button type="button" class="fav-filter-btn" id="fav-filter-btn" aria-pressed="false" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span id="fav-filter-label">Favorites</span> <span id="fav-filter-count"></span></button>
   </div>
+  <div class="visually-hidden" id="park-action-status" role="status" aria-live="polite"></div>
   <div class="search-status" id="search-status" role="status" aria-live="polite"></div>
 
   <!-- BADGE KEY / MOUNTAIN VIEW -->
@@ -2400,6 +2435,12 @@ const T = {
     mapNote: `<strong>Provinces with no lift-served parks:</strong> Manitoba, Saskatchewan, Prince Edward Island, Newfoundland &amp; Labrador, Northwest Territories, and Nunavut have no confirmed lift-served mountain bike parks. The concentration of Canadian lift infrastructure falls primarily in mountainous BC and the Laurentian ski corridor of Québec.`,
     footerNote: `Last update: December 2026. Base list sourced from <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — Becky Timbers' website. Loam Pass status subject to change. Always verify hours and season status directly with each park before visiting.<br><br>Trail counts, vert, and season dates are approximate and subject to change. Inclusion requires chairlift, gondola or funicular access for bikes, with dedicated downhill trails to ride back down; shuttle-only parks excluded.<br><br>Sources: park websites, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, UCI MTB World Series, and others.<br><br>Heading south? See the <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">US lift-served bike parks guide</a>.`,
     noResults: 'No parks match your filters.',
+    /* per-card buttons and the Favorites filter; copyText fills {name} {city} {vertLabel} {vert} {trailsLabel} {trails} {guide} {url} */
+    card: { favAdd: 'Add to favorites', favRemove: 'Remove from favorites', share: 'Copy a link to this park',
+      copy: 'Copy this park\'s details', linkCopied: 'Link copied', copied: 'Park details copied',
+      copyText: '{name}, {city}. {vertLabel}: {vert}. {trailsLabel}: {trails}. From the {guide}: {url}' },
+    favFilter: 'Favorites', favFilterOn: 'Showing your favorites only',
+    favEmpty: 'No favorites yet. Tap the heart on any park to save it here.',
     searchCount: '{n} parks',
     searchCountOne: '1 park',
     searchClose: 'No exact match for “{q}” — showing close matches.',
@@ -2551,6 +2592,11 @@ const T = {
     mapNote: `<strong>Provinces sans parc avec remontée :</strong> Le Manitoba, la Saskatchewan, l'Île-du-Prince-Édouard, Terre-Neuve-et-Labrador, les Territoires du Nord-Ouest et le Nunavut n'ont aucun parc de vélo desservi par remontée mécanique. La concentration des infrastructures se trouve principalement en Colombie-Britannique et dans le corridor skiable des Laurentides au Québec.`,
     footerNote: `Dernière mise à jour : décembre 2026. Liste de base tirée de <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Two Wheeled Wanderer</a> — le site de Becky Timbers. Le statut du Loam Pass peut changer. Vérifiez toujours les heures et l'état de la saison directement auprès de chaque parc avant votre visite.<br><br>Le nombre de sentiers, le dénivelé et les dates de saison sont approximatifs et peuvent changer. L'inclusion exige un accès par télésiège, télécabine ou funiculaire pour les vélos, avec des sentiers de descente aménagés pour redescendre ; les parcs navette seulement sont exclus.<br><br>Sources : sites des parcs, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-canada/" target="_blank" rel="noopener">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, Séries mondiales UCI, entre autres.<br><br>Vous allez vers le sud? Consultez le <a href="https://www.postmillenniumrenaissance.com/parks-us/" target="_blank" rel="noopener">guide des parcs de vélo avec remontée aux États-Unis</a> (en anglais).`,
     noResults: 'Aucun parc ne correspond à vos filtres.',
+    card: { favAdd: 'Ajouter aux favoris', favRemove: 'Retirer des favoris', share: 'Copier le lien vers ce parc',
+      copy: 'Copier la fiche de ce parc', linkCopied: 'Lien copié', copied: 'Fiche du parc copiée',
+      copyText: '{name}, {city}. {vertLabel} : {vert}. {trailsLabel} : {trails}. Source : {guide}, {url}' },
+    favFilter: 'Favoris', favFilterOn: 'Seulement vos favoris',
+    favEmpty: 'Aucun favori pour l\'instant. Touchez le cœur d\'un parc pour l\'enregistrer ici.',
     searchCount: '{n} parcs',
     searchCountOne: '1 parc',
     searchClose: 'Aucune correspondance exacte pour « {q} » — résultats approchants.',
@@ -3293,9 +3339,12 @@ function renderCard(park) {
 
   return `
 <div class="park-card${park.badges.indexOf('closed') !== -1 ? ' is-closed' : ''}" id="card-${park.slug}" data-province="${park.province}">
-  <div>
-    <div class="card-name">${nm}</div>
-    <div class="card-city">${cy}</div>
+  <div class="card-head">
+    <div class="card-head-text">
+      <div class="card-name">${nm}</div>
+      <div class="card-city">${cy}</div>
+    </div>
+    ${renderCardActions(park)}
   </div>
   <div class="card-stats">
     <div class="stat">
@@ -3370,7 +3419,7 @@ function fuzzyTokenMatch(tok, hay) {
 let searchFuzzy = false;
 function getFilteredParks() {
   const toks = normText(search).split(/\s+/).filter(Boolean);
-  const byProv = PARKS.filter(p => !provFilter || p.province === provFilter);
+  const byProv = PARKS.filter(p => (!provFilter || p.province === provFilter) && (!favOnly || isFav(p.slug)));
   searchFuzzy = false;
   if (!toks.length) return byProv;
   const exact = byProv.filter(p => { const h = searchHaystack(p); return toks.every(t => h.includes(t)); });
@@ -3394,7 +3443,7 @@ function renderParkAccordions() {
   }
 
   if (filtered.length === 0) {
-    section.innerHTML = `<div class="no-results">${tx.noResults}</div>`;
+    section.innerHTML = `<div class="no-results">${favOnly && !search.trim() && !provFilter ? tx.favEmpty : tx.noResults}</div>`;
     return;
   }
 
@@ -3407,7 +3456,7 @@ function renderParkAccordions() {
     const parks = grouped[pcode];
     if (parks.length === 0) return;
     const pname = provName(pcode);
-    const filtering = !!(provFilter || search.trim());
+    const filtering = !!(provFilter || search.trim() || favOnly);
     const isFirst = filtering || pcode === 'BC';
     html += `
 <details class="province-accordion" ${isFirst ? 'open' : ''}>
@@ -3604,6 +3653,7 @@ function renderAll() {
   applyStaticText();
   renderHeroMountains();
   renderProvOptions();
+  renderFavFilter();
   renderBadgeKey();
   renderParkAccordions();
   renderProvLegend();
@@ -3979,7 +4029,7 @@ var MV = {
   open: function(p) {
     var card = document.getElementById('card-' + p.slug);
     if (!card) {
-      search = ''; provFilter = '';
+      search = ''; provFilter = ''; favOnly = false; renderFavFilter();
       document.getElementById('search-input').value = '';
       document.getElementById('prov-filter').value = '';
       renderParkAccordions();
@@ -5981,6 +6031,125 @@ function tripSyncView(view){
   hook();
 })();
 
+/* ══════════════════════════════════════════════════ CARD BUTTONS — favorite / share / copy
+   The same three buttons as the Patent Atlas and Europe guide cards. Favorites live in this browser
+   only (localStorage, keyed by park slug); the guide has no accounts, so a favorite doesn't follow the
+   reader to another device. A blocked store still works for the visit. */
+const ICON_HEART_PLUS = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-plus" aria-hidden="true" focusable="false"><path d="m14.479 19.374-.971.939a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5a5.2 5.2 0 0 1-.219 1.49"/><path d="M15 15h6"/><path d="M18 12v6"/></svg>';
+const ICON_HEART_FILLED = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>';
+const ICON_SEND = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>';
+const ICON_COPY = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const FAV_STORAGE_KEY = 'pmr-ca-parks-favorites';
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || '[]')); } catch (e) { favorites = new Set(); }
+let favOnly = false;
+function saveFavorites() { try { localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...favorites])); } catch (e) { /* storage blocked: favorites last this visit */ } }
+function isFav(slug) { return favorites.has(slug); }
+function favCount() { return PARKS.filter(p => favorites.has(p.slug)).length; }
+
+function renderCardActions(park) {
+  const c = T[lang].card, fav = isFav(park.slug), favLbl = fav ? c.favRemove : c.favAdd;
+  return `<div class="card-actions">
+      <button type="button" class="card-icon-btn card-fav-btn${fav ? ' is-fav' : ''}" data-act="fav" data-slug="${park.slug}" aria-pressed="${fav}" aria-label="${favLbl}" title="${favLbl}">${fav ? ICON_HEART_FILLED : ICON_HEART_PLUS}</button>
+      <button type="button" class="card-icon-btn card-share-btn" data-act="share" data-slug="${park.slug}" aria-label="${c.share}" title="${c.share}">${ICON_SEND}</button>
+      <button type="button" class="card-icon-btn card-copy-btn" data-act="copy" data-slug="${park.slug}" aria-label="${c.copy}" title="${c.copy}">${ICON_COPY}</button>
+    </div>`;
+}
+
+/* The Favorites button beside the menu: hidden until a park is saved; pressed, it shows only favorites. */
+function renderFavFilter(animate) {
+  const btn = document.getElementById('fav-filter-btn');
+  if (!btn) return;
+  const n = favCount(), tx = T[lang];
+  if (!n && favOnly) favOnly = false;
+  const wasHidden = btn.hidden;
+  btn.hidden = !n;
+  btn.setAttribute('aria-pressed', String(favOnly));
+  btn.title = favOnly ? tx.favFilterOn : '';
+  document.getElementById('fav-filter-label').textContent = tx.favFilter;
+  document.getElementById('fav-filter-count').textContent = n ? String(n) : '';
+  if (animate && wasHidden && n) { btn.classList.remove('fav-in'); void btn.offsetWidth; btn.classList.add('fav-in'); }
+}
+
+function toggleFav(slug, btn) {
+  const nowFav = !favorites.has(slug);
+  if (nowFav) favorites.add(slug); else favorites.delete(slug);
+  saveFavorites();
+  renderFavFilter(nowFav);
+  if (favOnly || (!nowFav && !favCount())) { renderParkAccordions(); return; }
+  if (!btn) return;
+  const c = T[lang].card, lbl = nowFav ? c.favRemove : c.favAdd;
+  btn.innerHTML = nowFav ? ICON_HEART_FILLED : ICON_HEART_PLUS;
+  btn.classList.toggle('is-fav', nowFav);
+  btn.setAttribute('aria-pressed', String(nowFav));
+  btn.setAttribute('aria-label', lbl);
+  btn.title = lbl;
+  btn.classList.remove('fav-pop'); void btn.offsetWidth; btn.classList.add('fav-pop');
+}
+
+/* A link straight to one park: the PMR page with #park=<slug> (and &lang= outside English). The PMR
+   page is an iframe wrapper that passes on the #hash but not the ?query, so the link lives there. */
+function cardShareUrl(slug) { return SHARE_URL + '#park=' + encodeURIComponent(slug) + (lang !== 'en' ? '&lang=' + lang : ''); }
+
+function cardCopyText(park) {
+  const tx = T[lang], strip = h => String(h).replace(/<[^>]*>/g, '');
+  return fill(tx.card.copyText, {
+    name: park.name[lang] || park.name.en, city: (park.city[lang] || park.city.en).replace(/\.$/, ''),   /* 'C.-B.' would end in '..' */
+    vertLabel: tx.vert, vert: strip(formatVertHtml(park)), trailsLabel: tx.trails, trails: strip(formatTrailsLabel(park.trailsLabel)),
+    guide: tx.share.title, url: cardShareUrl(park.slug)
+  });
+}
+
+async function copyText(text) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (ok) return true;
+  } catch (e) {}
+  try { window.prompt(T[lang].share.manual, text); } catch (e) {}   /* copying blocked: show it to copy by hand */
+  return false;
+}
+async function copyFromCard(btn, text, msg) {
+  if (!(await copyText(text))) return;
+  btn.classList.add('copied');
+  setTimeout(() => btn.classList.remove('copied'), 1600);
+  const live = document.getElementById('park-action-status');
+  if (live) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 50); }
+}
+
+/* One listener on the card list, so it survives every re-render. */
+document.getElementById('provinces-section').addEventListener('click', e => {
+  const btn = e.target.closest('.card-icon-btn');
+  if (!btn) return;
+  const park = PARKS.find(p => p.slug === btn.dataset.slug);
+  if (!park) return;
+  const c = T[lang].card;
+  if (btn.dataset.act === 'fav') toggleFav(park.slug, btn);
+  else if (btn.dataset.act === 'share') copyFromCard(btn, cardShareUrl(park.slug), c.linkCopied);
+  else if (btn.dataset.act === 'copy') copyFromCard(btn, cardCopyText(park), c.copied);
+});
+document.getElementById('fav-filter-btn').addEventListener('click', () => {
+  favOnly = !favOnly;
+  renderFavFilter();
+  renderParkAccordions();
+  if (mapView === 'mountain' && mountainStyle !== 'classic') renderMountain();
+});
+
+/* #park=<slug> opens that park's card (the same path as the Mountain tab's "open card"),
+   read on load and whenever the hash changes. */
+function applyHash() {
+  let h = '';
+  try { h = decodeURIComponent((window.location.hash || '').slice(1)); } catch (e) { return; }
+  const slug = new URLSearchParams(h).get('park');
+  const park = slug && PARKS.find(p => p.slug === slug);
+  if (park) MV.open(park);
+}
+window.addEventListener('hashchange', applyHash);
+
 /* ══════ SHARE — the phone's own share sheet where the browser has one, otherwise copy the link.
    Shares the guide's public page on postmillenniumrenaissance.com, not the github.io copy (EN/FR
    text from T[lang].share). Inside an iframe without allow="web-share" the share sheet is refused,
@@ -6045,7 +6214,10 @@ document.getElementById('prov-filter').addEventListener('change', e => {
 (function readUrlParams() {
   try {
     var params = new URLSearchParams(window.location.search);
-    var pLang  = params.get('lang');
+    /* the PMR page passes on only the #hash, so a card link carries its language as #…&lang=fr */
+    var hashLang = null;
+    try { hashLang = new URLSearchParams(decodeURIComponent(window.location.hash.slice(1))).get('lang'); } catch (e) {}
+    var pLang  = params.get('lang') || hashLang;
     var pUnits = params.get('units');
     if (pLang === 'fr' || pLang === 'en') lang = pLang;
     if (pUnits === 'metric' || pUnits === 'imperial' || pUnits === 'both') {
@@ -6153,6 +6325,7 @@ function startMap() {
       el.style.cssText = 'display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:0.85rem;letter-spacing:0.03em;';
       el.textContent = 'Map requires an internet connection to load.';
     }
+    setTimeout(applyHash, 200);
     return;
   }
   try {
@@ -6163,6 +6336,7 @@ function startMap() {
   } catch(e) {
     console.error('Map init error:', e);
   }
+  setTimeout(applyHash, 200);   /* #park=… once the page has its full height */
 }
 
 if (document.readyState === 'loading') {

@@ -396,6 +396,30 @@ Standard for every theme, solved numerically against that theme's real surfaces
   its colour over the effective background, compare to 4.5 (3 for large text) and 7.
   Status at last run: Canada, all 4 themes + print: every item ≥ 7:1.
 
+## Tools and lessons from the sister guides (borrow before you build)
+
+Before building something new, check whether a sister guide already has it, then copy the
+approach (and say so in the commit). This list was checked against the repos in December 2026;
+`ls tools/` in each repo is the current truth. Shared blocks (see above) are the exception: those
+are changed in all four at once.
+
+| Idea | Where it lives | Notes |
+|---|---|---|
+| Spike map, Summit crown, Classic chart | the shared Mountain block, all four | Europe's **mini Mountain card** (small spike map that fades to the crown every 7 s, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
+| Road trips, cross-border snapshot, park sync | USA + Canada only (`tools/sync-other-parks.js`, `build-road-network.py`, `park-access.geojson`) | Europe has its own network builder (`tools/build_road_network_eu.py`, `check_roads.py`) adapted from Canada's |
+| Colour checks | Canada/USA `tools/check-trip-colours.js`; Europe `tools/check_colors.py` | Same standard everywhere: numbers, not eyes |
+| Baked-in hillshade (no tile server) | Europe and New Zealand `tools/build_relief.py` | Terrarium tiles; the USA and Canada maps use flat vector land only |
+| Map land shapes from Natural Earth | Canada `CA_LAND_GEO`, Europe `tools/build_land.py`, NZ `tools/build_geo.py` | Public domain, baked into the file |
+| Language framework (`T`, `LANGS`, `fmtNum`, `plural`, `tools/check-langs.js`) | Europe (built for many languages); Canada does EN/FR its own way | Use Europe's pattern if another guide gains a language |
+| Card buttons: Favorites, share, copy | all four | Same three buttons; storage key per guide (`pmr-<guide>-parks-favorites`) |
+| Bike park of the day, confidence tiering and "checked" dates on cards | Europe | Candidate for the others |
+| Link previews, `#park=<slug>` links | all four | Slugs are public: never rename without keeping the old one |
+| Two-layer page texture, print palette, contrast standard | all four (Canada's CLAUDE.md has the fullest write-up) | Keep the credit lines |
+
+When a guide learns something that would help the others (a bug, a better chart, a faster check),
+either put it in a shared block for all four, or add one line to this table so the next session
+knows where to look.
+
 ## License and notice (do not remove)
 
 This repo is licensed under PolyForm Noncommercial 1.0.0 (`LICENSE`). Every edit and rebuild must keep: the `Required Notice:` line at the top of `LICENSE`; the (c) / SPDX comment right after the doctype of each HTML page; and the visible `.pmr-license` footer on each page. Do not remove, reword or hide them. New pages get the same footer. Third-party material keeps its own license: never relicense it, and keep its notices. Jon holds the copyright and decides any license change.

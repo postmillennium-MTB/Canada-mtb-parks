@@ -1505,6 +1505,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
   font-size: 0.77rem; color: var(--text-dim); line-height: 1.45;
 }
 .card-note strong { color: var(--text-dim); font-weight: 600; }
+.card-note a { color: var(--gold); text-decoration: underline; }
 
 .card-footer { margin-top: auto; display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
 .card-flag { margin-left: auto; flex: none; display: block; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
@@ -2916,10 +2917,10 @@ const PARKS = [
     city:{en:'Grande Prairie, AB', fr:'Grande Prairie, AB'},
     coords:[55.1458,-119.0158], vertM:160, vertFt:525, trailsLabel:'15',
     season:{en:'June – October', fr:'Juin – octobre'},
-    lift:{en:'Platter lift (EasyLoop system)', fr:'Tire-fesse (système EasyLoop)'},
+    lift:{en:'Platter lift (easyLOOP system)', fr:'Tire-fesse (système easyLOOP)'},
     badges:['surf','comm'],
-    note:{en:"First bike park in North America to install the EasyLoop attachment — a tow system for bikes on a platter lift. Community non-profit. Grande Prairie, not Kananaskis.",
-          fr:"Premier parc de vélo en Amérique du Nord à installer le dispositif EasyLoop — un système de traction pour vélos sur tire-fesse. OBNL communautaire. Grande Prairie, pas le Kananaskis."},
+    note:{en:"<strong>Runs on the easyLOOP system</strong> (<a href=\"https://postmillenniumrenaissance.com/atlas/#p=12715482\" target=\"_blank\" rel=\"noopener\">patent card</a>): a tow hook that grips the bike's stem, installed on the platter lift so riders can lap the upper trails without the shuttle. Nitehawk says it is the first bike park in North America to install it. Community non-profit. Grande Prairie, not Kananaskis.",
+          fr:"<strong>Fonctionne avec le système easyLOOP</strong> (<a href=\"https://postmillenniumrenaissance.com/atlas/#p=12715482\" target=\"_blank\" rel=\"noopener\">fiche du brevet</a>) : un crochet de remorquage qui s'attache à la potence du vélo, installé sur le tire-fesse pour permettre de refaire les sentiers du haut sans navette. Nitehawk affirme être le premier parc de vélo en Amérique du Nord à l'installer. OBNL communautaire. Grande Prairie, pas le Kananaskis."},
     url:'https://gonitehawk.com/summer/bike-park-rates/',
     mapUrl:'https://gonitehawk.com/summer/bike-park-rates/',
     trailCount:15, trailKm:18, trailKmEst:true },

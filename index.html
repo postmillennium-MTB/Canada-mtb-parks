@@ -797,6 +797,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   --badge-surf-bg: #2E1E04; --badge-surf-fg: #E0A665; --badge-surf-bd: #985D1A;
   --badge-lim-bg: #2E1004; --badge-lim-fg: #E09977; --badge-lim-bd: #A54A1C;
   --badge-closed-bg: #2A1414; --badge-closed-fg: #F0A9A0; --badge-closed-bd: #B04A3E;
+  --badge-loop-bg: #1F1236; --badge-loop-fg: #CDB6F5; --badge-loop-bd: #7A52C7;
   --badge-loam-bg: #1E2E04; --badge-loam-fg: #A8D848; --badge-loam-bd: #597E17;
 
   --text:         #F7F3E9;
@@ -1380,6 +1381,9 @@ details summary::-webkit-details-marker { display: none; }
 .badge--surf   { background: var(--badge-surf-bg);   color: var(--badge-surf-fg);   border-color: var(--badge-surf-bd); }
 .badge--lim    { background: var(--badge-lim-bg);    color: var(--badge-lim-fg);    border-color: var(--badge-lim-bd); }
 .badge--closed { background: var(--badge-closed-bg); color: var(--badge-closed-fg); border-color: var(--badge-closed-bd); }
+.badge svg { width: 12px; height: 12px; flex: none; }
+.badge--loop { text-transform: none; letter-spacing: 0.02em; }
+.badge--loop   { background: var(--badge-loop-bg);   color: var(--badge-loop-fg);   border-color: var(--badge-loop-bd); }
 .badge--loam   { background: var(--badge-loam-bg);   color: var(--badge-loam-fg);   border-color: var(--badge-loam-bd); }
 
 /* ═══════════════════════════════════════════════════════════ ACCORDIONS */
@@ -2396,7 +2400,7 @@ const THEMES = [
    The canonical badge list and its display order. Used by both the Badge Key
    panel and the Stats filter pills — previously this array was written out
    twice, so adding a badge to one and not the other left it unfilterable. */
-const BADGE_ORDER = ['closed','soon','new','wc','worlds','gl','kodiak','comm','surf','lim','loam'];
+const BADGE_ORDER = ['closed','soon','new','wc','worlds','gl','kodiak','comm','surf','loop','lim','loam'];
 
 /* ══════════════════════════════════════════════════ TRANSLATIONS */
 const T = {
@@ -2456,6 +2460,7 @@ const T = {
       kodiak: '🔧 Kodiak TW',
       comm:   '🤝 Community/Non-Profit',
       surf:   '⚠️ Surface Lift',
+      loop:   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-bounce" aria-hidden="true" focusable="false"><path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293"/><circle cx="19" cy="6" r="3"/></svg> easyLOOP',
       lim:    '⏱ Limited Uplift',
       loam:   '🌱 Loam Pass',
     },
@@ -2469,6 +2474,7 @@ const T = {
       kodiak: 'Designed and/or built by Kodiak Trail Works',
       comm:   'Community-owned, publicly-operated, or non-profit',
       surf:   'Uses a surface/drag lift — not a chairlift or gondola',
+      loop:   'Drag lift fitted with the easyLOOP system, which tows the bike by its stem so riders can lap the trails without a shuttle',
       lim:    'Lift access is limited: specific days, times, or ride counts only',
       loam:   'Included in the Loam Pass multi-resort pass',
     },
@@ -2612,6 +2618,7 @@ const T = {
       kodiak: '🔧 Kodiak TW',
       comm:   '🤝 Communautaire/OBNL',
       surf:   '⚠️ Remontée de surface',
+      loop:   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-bounce" aria-hidden="true" focusable="false"><path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293"/><circle cx="19" cy="6" r="3"/></svg> easyLOOP',
       lim:    '⏱ Remontée limitée',
       loam:   '🌱 Loam Pass',
     },
@@ -2625,6 +2632,7 @@ const T = {
       kodiak: 'Conçu et/ou construit par Kodiak Trail Works',
       comm:   'Propriété communautaire, gestion publique ou OBNL',
       surf:   'Utilise une remontée de surface (tire-fesse) — pas un télésiège ni une télécabine',
+      loop:   'Remontée de surface équipée du système easyLOOP, qui tracte le vélo par sa potence pour enchaîner les descentes sans navette',
       lim:    "Accès par remontée limité : jours, horaires ou nombre de montées spécifiques seulement",
       loam:   'Inclus dans le laissez-passer multi-destinations Loam Pass',
     },
@@ -2915,12 +2923,12 @@ const PARKS = [
   { id:13, province:'AB', slug:'nitehawk',
     name:{en:'Nitehawk Adventure Park', fr:"Parc d'aventure Nitehawk"},
     city:{en:'Grande Prairie, AB', fr:'Grande Prairie, AB'},
-    coords:[55.1458,-119.0158], vertM:160, vertFt:525, trailsLabel:'15',
+    coords:[55.0561,-118.8624], vertM:160, vertFt:525, trailsLabel:'15',
     season:{en:'June – October', fr:'Juin – octobre'},
     lift:{en:'Platter lift (easyLOOP system)', fr:'Tire-fesse (système easyLOOP)'},
-    badges:['surf','comm'],
-    note:{en:"<strong>Runs on the easyLOOP system</strong> (<a href=\"https://postmillenniumrenaissance.com/atlas/#p=12715482\" target=\"_blank\" rel=\"noopener\">patent card</a>, US 12,715,482, inventor Simon Hanl): a tow hook that grips the bike's stem, installed on the platter lift so riders can lap the upper trails without the shuttle. The system is TÜV Süd-certified, works on any T-bar lift and is used in 66 bike parks worldwide (Ride MTB, undated). Nitehawk says it is the first bike park in North America to install it. Community non-profit.",
-          fr:"<strong>Fonctionne avec le système easyLOOP</strong> (<a href=\"https://postmillenniumrenaissance.com/atlas/#p=12715482\" target=\"_blank\" rel=\"noopener\">fiche du brevet</a>, US 12,715,482, inventeur Simon Hanl) : un crochet de remorquage qui s'attache à la potence du vélo, installé sur le tire-fesse pour permettre de refaire les sentiers du haut sans navette. Le système est certifié TÜV Süd, fonctionne sur tout téléski à ancre et est utilisé dans 66 parcs de vélo dans le monde (Ride MTB, non daté). Nitehawk affirme être le premier parc de vélo en Amérique du Nord à l'installer. OBNL communautaire."},
+    badges:['surf','loop','comm'],
+    note:{en:"<strong>The easyLOOP system runs on Nitehawk's Platter Lift</strong> (<a href=\"https://postmillenniumrenaissance.com/atlas/#p=12715482\" target=\"_blank\" rel=\"noopener\">patent card</a>, US 12,715,482, inventor Simon Hanl): a tow hook that grips the bike's stem, so riders can lap the upper trails without the shuttle. The system is TÜV Süd-certified, works on any T-bar lift and is used in 66 bike parks worldwide (Ride MTB, undated). Nitehawk says it is the first bike park in North America to install it. Community non-profit.",
+          fr:"<strong>Le système easyLOOP fonctionne sur le tire-fesse (Platter Lift) de Nitehawk</strong> (<a href=\"https://postmillenniumrenaissance.com/atlas/#p=12715482\" target=\"_blank\" rel=\"noopener\">fiche du brevet</a>, US 12,715,482, inventeur Simon Hanl) : un crochet de remorquage qui s'attache à la potence du vélo, pour permettre de refaire les sentiers du haut sans navette. Le système est certifié TÜV Süd, fonctionne sur tout téléski à ancre et est utilisé dans 66 parcs de vélo dans le monde (Ride MTB, non daté). Nitehawk affirme être le premier parc de vélo en Amérique du Nord à l'installer. OBNL communautaire."},
     url:'https://gonitehawk.com/summer/bike-park-rates/',
     mapUrl:'https://gonitehawk.com/summer/bike-park-rates/',
     trailCount:15, trailKm:18, trailKmEst:true },

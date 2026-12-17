@@ -44,12 +44,13 @@ attached to your session by default; use `add_repo` (or ask Jon) before assuming
 current state. The README's "Sister guides" section says the same for humans, including the
 possible later move to one master copy plus a copy script (not done yet).
 
-**Same inclusion rule in all four guides:** a lift (chairlift, gondola, cable car or
-funicular) carries bikes up to dedicated downhill trails; drag lifts count with the Surface
-Lift badge; shuttle-only riding, pump tracks and skills parks are out. Funiculars were
-added to the stated rule in December 2026 at Jon's request (they always counted in
-practice: Johnstown in the USA guide, Pic du Jer, Góra Żar, Beatenberg and Magglingen in
-Europe). Change the wording in all four pages, READMEs and CLAUDE.md files together.
+**Same inclusion rule in all four guides ("What counts?", simplified December 2026 at Jon's
+request):** chairlifts yes; gondolas yes; surface lifts (drag lifts: T-bars, platters) yes, with
+the Surface Lift badge; funiculars yes; easyLOOPsystem yes (its own badge in Europe and Canada);
+shuttles no. Pump tracks and skills parks are out. Funiculars were added to the stated rule in
+December 2026 at Jon's request (they always counted in practice: Johnstown in the USA guide,
+Pic du Jer, Góra Żar, Beatenberg and Magglingen in Europe). Change the wording in all four
+pages, READMEs and CLAUDE.md files together.
 
 ## Scope: what counts as a "bike park" here
 

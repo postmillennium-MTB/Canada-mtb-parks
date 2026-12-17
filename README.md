@@ -146,11 +146,19 @@ it, or add `--github` to compare what is on GitHub. It prints OK for each block 
 the lines that drifted. A new feature that every guide should get belongs in a shared
 block, with the per-guide settings kept outside it.
 
-**Same inclusion rule in all four.** A park is in when a lift carries bikes up to
-dedicated downhill trails: a chairlift, gondola, cable car or funicular. Canada and Europe
-also list a few drag-lift parks, marked with the Surface Lift badge. Shuttle-only riding,
-pump tracks and skills parks are out, whatever the operator calls them. Each guide states
-the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
+**Same inclusion rule in all four, and the same "What counts?" list:**
+
+- Chairlifts: yes
+- Gondolas: yes
+- Surface lifts (drag lifts such as T-bars and platters, marked with the Surface Lift badge): yes
+- Funiculars: yes
+- easyLOOPsystem (a tow hook that lets a drag lift pull bikes by the stem): yes, with its own badge in Europe and Canada
+- Shuttles: no
+
+A park is in when one of the "yes" lifts carries bikes up to dedicated downhill trails. Pump
+tracks and skills parks are out, whatever the operator calls them, and so is shuttle-only
+riding (a park that is mostly lift-served and shuttles one lower section stays in). Each guide
+states the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
 and Europe in the note above the map), so a change to the rule goes into all four.
 
 The USA and Canada guides also share the cross-border road-trip data. Their `tools/`

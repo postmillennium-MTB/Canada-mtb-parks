@@ -2406,6 +2406,21 @@ const THEMES = [
    The canonical badge list and its display order. Used by both the Badge Key
    panel and the Stats filter pills — previously this array was written out
    twice, so adding a badge to one and not the other left it unfilterable. */
+/* Badge icons: Lucide (lucide.dev, ISC License), inline SVG, colour from the badge text.
+   closed = "ban", soon = "construction", new = "sparkles", wc = "trophy", worlds = "rainbow", gl = "hammer", kodiak = "wrench", comm = "handshake", surf = "triangle-alert", lim = "timer", loam = "sprout". */
+const BADGE_ICON = {
+  closed: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ban" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',
+  soon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-construction" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7"/><path d="M7 14v7"/><path d="M17 3v3"/><path d="M7 3v3"/><path d="M10 14 2.3 6.3"/><path d="m14 6 7.7 7.7"/><path d="m8 6 8 8"/></svg>',
+  new: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>',
+  wc: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  worlds: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rainbow" aria-hidden="true" focusable="false"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M10 17a2 2 0 0 1 4 0"/></svg>',
+  gl: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hammer" aria-hidden="true" focusable="false"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>',
+  kodiak: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  comm: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>',
+  surf: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+  lim: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-timer" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>',
+  loam: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
+};
 const BADGE_ORDER = ['closed','soon','new','wc','worlds','gl','kodiak','comm','surf','loop','lim','loam'];
 
 /* ══════════════════════════════════════════════════ TRANSLATIONS */
@@ -2457,18 +2472,18 @@ const T = {
     searchClose: 'No exact match for “{q}” — showing close matches.',
     noteLabel: 'Note',
     badges: {
-      closed: '🚫 Closed',
-      soon:   '🚧 Opening 2027',
-      new:    '⚡ New 2025',
-      wc:     '🏆 UCI World Cup',
-      worlds: '🌍 UCI Worlds',
-      gl:     '🛠 Gravity Logic',
-      kodiak: '🔧 Kodiak TW',
-      comm:   '🤝 Community/Non-Profit',
-      surf:   '⚠️ Surface Lift',
+      closed: 'Closed',
+      soon:   'Opening 2027',
+      new:    'New 2025',
+      wc:     'UCI World Cup',
+      worlds: 'UCI Worlds',
+      gl:     'Gravity Logic',
+      kodiak: 'Kodiak TW',
+      comm:   'Community/Non-Profit',
+      surf:   'Surface Lift',
       loop:   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-bounce" aria-hidden="true" focusable="false"><path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293"/><circle cx="19" cy="6" r="3"/></svg> easyLOOP',
-      lim:    '⏱ Limited Uplift',
-      loam:   '🌱 Loam Pass',
+      lim:    'Limited Uplift',
+      loam:   'Loam Pass',
     },
     badgeDesc: {
       closed: 'Not operating this season — closed temporarily or for good; see the park note for the reason and any reopening plan',
@@ -2615,18 +2630,18 @@ const T = {
     searchClose: 'Aucune correspondance exacte pour « {q} » — résultats approchants.',
     noteLabel: 'Note',
     badges: {
-      closed: '🚫 Fermé',
-      soon:   '🚧 Ouverture 2027',
-      new:    '⚡ Nouveau 2025',
-      wc:     '🏆 Coupe du Monde UCI',
-      worlds: '🌍 Championnats du Monde UCI',
-      gl:     '🛠 Gravity Logic',
-      kodiak: '🔧 Kodiak TW',
-      comm:   '🤝 Communautaire/OBNL',
-      surf:   '⚠️ Remontée de surface',
+      closed: 'Fermé',
+      soon:   'Ouverture 2027',
+      new:    'Nouveau 2025',
+      wc:     'Coupe du Monde UCI',
+      worlds: 'Championnats du Monde UCI',
+      gl:     'Gravity Logic',
+      kodiak: 'Kodiak TW',
+      comm:   'Communautaire/OBNL',
+      surf:   'Remontée de surface',
       loop:   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-bounce" aria-hidden="true" focusable="false"><path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293"/><circle cx="19" cy="6" r="3"/></svg> easyLOOP',
-      lim:    '⏱ Remontée limitée',
-      loam:   '🌱 Loam Pass',
+      lim:    'Remontée limitée',
+      loam:   'Loam Pass',
     },
     badgeDesc: {
       closed: "N'exploite pas cette saison — fermé temporairement ou définitivement ; voir la note du parc pour la raison et tout projet de réouverture",
@@ -3315,7 +3330,7 @@ function formatTrailsLabel(label) {
 /* ══════════════════════════════════════════════════ BADGE RENDERER */
 function renderBadge(key) {
   const tx = T[lang];
-  return `<span class="badge badge--${key}">${tx.badges[key]}</span>`;
+  return `<span class="badge badge--${key}">${BADGE_ICON[key] || ''}${tx.badges[key]}</span>`;
 }
 
 /* ══════════════════════════════════════════════════ PARK CARD */
@@ -3836,7 +3851,7 @@ function renderStats() {
       var sel = statsBadge === k;
       ctrlHtml += '<button class="badge badge--' + k + ' stats-badge-pill'
         + (sel ? ' sel' : '') + '" onclick="setStatsBadge(\'' + k + '\')">'
-        + tx.badges[k] + '</button>';
+        + (BADGE_ICON[k] || '') + tx.badges[k] + '</button>';
     });
     ctrlHtml += '</div>';
     if (statsBadge && filtered.length === 0) {

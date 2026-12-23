@@ -18,6 +18,9 @@
      node tools/sync-other-parks.js --check <USA-bike-parks> <Canada-mtb-parks>
      reads both pages and reports, for each direction, the last sync date and every park added,
      removed or changed (name, town, position, vertical, status) since then. It writes nothing.
+   A park is matched with its old self by name and town, or failing that by map position (a rename
+   or a town fix). Never by id: the USA guide's ids are places in the page order, so adding or
+   removing one park shifts every id after it.
    Without --check, a page is only rewritten when its snapshot is actually out of date, so a
    sync with nothing to do changes no files (and needs no commit). */
 const fs = require('fs');
@@ -47,14 +50,23 @@ const GUIDE = { usa: 'https://postmillennium-mtb.github.io/USA-bike-parks/', ca:
   const today = new Date().toISOString().slice(0, 10);
   /* compare with the snapshot already in the page: what was added, removed or changed */
   const nm = p => (p.name && p.name.en) || p.name;
+  const nameTown = p => JSON.stringify([nm(p), (p.city && p.city.en) || p.city]);
+  const spot = p => JSON.stringify(p.coords);
   const FAR_KM = 15;   // same threshold as tools/fetch-park-access.py
   const diff = (file, country, parks, tag) => {
     const s = fs.readFileSync(file, 'utf8');
     const m = s.match(/const OTHER_PARKS = (\{.*?\});\n/);
     const old = m ? JSON.parse(m[1]) : { synced: 'never', parks: [] };
-    const byId = new Map(old.parks.map(p => [p.id, p])), seen = new Set(), lines = [];
+    /* every name + town match is made before any position match, so the fallback can't take
+       an entry that belongs to another park */
+    const left = old.parks.slice(), was = new Map(), lines = [];
+    [nameTown, spot].forEach(by => parks.forEach(p => {
+      if (was.has(p)) return;
+      const i = left.findIndex(o => by(o) === by(p));
+      if (i >= 0) was.set(p, left.splice(i, 1)[0]);
+    }));
     parks.forEach(p => {
-      const o = byId.get(p.id); seen.add(p.id);
+      const o = was.get(p);
       const far = () => { const d = offRoad.get(tag + p.id); return d > FAR_KM ?
         `\n    FAR FROM ROADS: ${Math.round(d)} km from the road-trip network; it needs an access road (CLAUDE.md, park sync step 6)` : ''; };
       if (!o) { lines.push(`  added:   ${nm(p)}` + far()); return; }
@@ -63,7 +75,7 @@ const GUIDE = { usa: 'https://postmillennium-mtb.github.io/USA-bike-parks/', ca:
       const ch = keys.map(k => k === 'status' ? `status ${o.status} -> ${p.status}` : k);
       if (ch.length) lines.push(`  changed: ${nm(p)} (${ch.join(', ')})` + (keys.includes('coords') ? far() : ''));
     });
-    old.parks.forEach(o => { if (!seen.has(o.id)) lines.push(`  removed: ${nm(o)}`); });
+    left.forEach(o => lines.push(`  removed: ${nm(o)}`));
     console.log(`${path.basename(path.dirname(file))}: ${country} snapshot last synced ${old.synced}; ` +
       (lines.length ? `${lines.length} difference(s):\n${lines.join('\n')}` : 'up to date'));
     return lines.length > 0;

@@ -1939,7 +1939,6 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
    Summit crown are drawn by the shared mountain-view code (drawSpikeMap,
    drawSummitCrown); Classic is the guide's original chart, unchanged. */
 .mv-stylebar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
-.mv-stylebar-label { font-family: var(--font-d); font-size: 0.78rem; font-weight: 600; color: var(--text-dim); }
 .mv-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border-lit); border-radius: 18px; overflow: hidden; background: var(--bg-raised); }
 .mv-seg button {
   font-family: var(--font-d); font-size: 0.78rem; font-weight: 600; color: var(--text-dim);
@@ -1986,6 +1985,35 @@ body[data-theme="alpine"]  { --trip-loam: #297d0f; --trip-loam-fg: #ffffff; }
 }
 .mv-open-btn:hover { background: var(--bg-hover); color: var(--gold-lit); }
 .mv-note { font-size: 0.75rem; color: var(--text-muted); margin: 0 0 1.4rem; }
+/* ═══ MOUNTAIN STYLE GRID CSS (shared) — the icon grid of Mountain styles and the charts under it.
+   Same block in all four park guides (tools/check-shared.py compares it). Each guide supplies the
+   colour variables; keep it after the .mv-* rules. */
+.mv-stylegrid { display: grid; gap: 6px; margin-bottom: 0.9rem; }   /* the script sets the column count: two rows */
+.mv-stylegrid button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 54px;
+  padding: 7px 4px; background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--r-sm);
+  font-family: var(--font-d); font-size: 0.74rem; font-weight: 600; color: var(--text-dim); cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.mv-stylegrid button svg { width: 20px; height: 20px; }
+.mv-stylegrid button:hover { color: var(--text); border-color: var(--gold-dim); }
+.mv-stylegrid button[aria-pressed="true"] { color: var(--gold); border-color: var(--gold); background: var(--bg-hover-accent, var(--bg-hover)); }
+.mv-stylegrid button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.xs-intro { font-size: 0.82rem; color: var(--text-dim); margin: 0 0 0.7rem; }
+.xs-note { font-size: 0.74rem; color: var(--text-muted); margin: 0.4rem 0 0; }
+.xs-stage { overflow-x: auto; margin-bottom: 0.8rem; }
+.xs-svg { display: block; max-width: none; }
+.xs-svg text { font-family: var(--font-b); font-size: 12px; fill: var(--text); }
+.xs-svg .xs-dim { fill: var(--text-muted); }
+.xs-svg .xs-grid { stroke: var(--border); stroke-width: 1; }
+.xs-svg .xs-median { stroke: var(--text); stroke-width: 2.5; }
+.xs-svg .xs-ridge { stroke: var(--bg-card); stroke-width: 1.2; }
+.xs-svg .xs-group { fill: none; stroke: var(--bg-card); stroke-width: 3; pointer-events: none; }
+.xs-svg .xs-on-tile { fill: #fff; font-weight: 600; paint-order: stroke; stroke: rgba(0,0,0,0.4); stroke-width: 3px; pointer-events: none; }
+.xs-mark { cursor: pointer; outline: none; }
+.xs-mark:hover, .xs-mark:focus-visible, .xs-mark.xs-on { stroke: var(--text); stroke-width: 2.5; }
+@media (max-width: 600px) { .mv-stylegrid button { font-size: 0.7rem; } }
+/* ═══ END MOUNTAIN STYLE GRID CSS */
 .mv-empty-note {
   font-size: 0.82rem; color: var(--text-muted); padding: 2.2rem 0; text-align: center;
   border: 1px dashed var(--border); border-radius: var(--r-lg); margin-bottom: 1.4rem;
@@ -2506,10 +2534,25 @@ const T = {
     mountainRemove: 'Click to remove',
     mountainRemoveTap: 'Tap again to remove',
     mountainAria: 'Vertical drop of the selected parks, ordered west to east',
-    mountainStyle: 'Style',
     mountainStyleSpikes: 'Spike map',
     mountainStyleCrown: 'Summit crown',
-    mountainStyleClassic: 'Classic',
+    styleGridLabel: 'Mountain style',
+    styles: {
+      spikes:  { label: 'Spikes', desc: 'Spike map: a tilted map with a spike rising from each park' },
+      crown:   { label: 'Crown', desc: 'Summit crown: a ring of peaks grouped by province' },
+      classic: { label: 'Classic', desc: 'Classic: pick parks for a side-by-side skyline' },
+      ridge:   { label: 'Ridges', desc: 'Ridgeline: one ridge per province, north at the back' },
+      columns: { label: 'Columns', desc: 'Province columns: a dot for each park, grouped by province' },
+      mosaic:  { label: 'Mosaic', desc: 'Province mosaic: tiles sized by vertical, grouped by province' }
+    },
+    xs: {
+      ridgeIntro: 'One ridge per province or territory, north at the back and south at the front. Each peak is a park, placed west to east, its height its vertical on one shared scale.',
+      columnsIntro: 'One column per province, ordered by its middle park. Each dot is a park at its vertical, and the bar marks the province’s median.',
+      mosaicIntro: 'Each tile is a park, sized by its vertical and grouped by province, so a province’s area is all its parks’ vertical added up.',
+      mosaicNote: 'Published vertical figures don’t all measure the same thing, so read this as a picture, not a ranking.',
+      tap: 'Tap a park to see it here.',
+      aria: { ridge: 'Ridgeline chart of park vertical by province', columns: 'Column chart of park vertical by province, with medians', mosaic: 'Treemap of park vertical by province' }
+    },
     spikeTilt: 'Tilt',
     spikeAria: 'Tilted map of Canada with a spike rising from each park; spike height is the park’s vertical drop',
     spikeTap: 'Tap a spike to see its park. Taller spikes are bigger descents. Pinch, or use + and −, to zoom in.',
@@ -2664,10 +2707,25 @@ const T = {
     mountainRemove: 'Cliquer pour retirer',
     mountainRemoveTap: 'Touchez à nouveau pour retirer',
     mountainAria: 'Dénivelé des parcs sélectionnés, d\u2019ouest en est',
-    mountainStyle: 'Style',
     mountainStyleSpikes: 'Carte à pics',
     mountainStyleCrown: 'Couronne de sommets',
-    mountainStyleClassic: 'Classique',
+    styleGridLabel: 'Style de la vue Montagne',
+    styles: {
+      spikes:  { label: 'Pics', desc: 'Carte à pics : une carte inclinée avec un pic sur chaque parc' },
+      crown:   { label: 'Couronne', desc: 'Couronne de sommets : un anneau de sommets regroupés par province' },
+      classic: { label: 'Classique', desc: 'Classique : choisissez des parcs pour les comparer côte à côte' },
+      ridge:   { label: 'Crêtes', desc: 'Lignes de crête : une crête par province, le nord à l’arrière' },
+      columns: { label: 'Colonnes', desc: 'Colonnes par province : un point par parc, regroupés par province' },
+      mosaic:  { label: 'Mosaïque', desc: 'Mosaïque par province : des tuiles proportionnelles au dénivelé, regroupées par province' }
+    },
+    xs: {
+      ridgeIntro: 'Une crête par province ou territoire, le nord à l’arrière et le sud à l’avant. Chaque sommet est un parc, placé d’ouest en est; sa hauteur est son dénivelé, à la même échelle partout.',
+      columnsIntro: 'Une colonne par province, classées selon le parc médian. Chaque point est un parc à son dénivelé, et la barre marque la médiane de la province.',
+      mosaicIntro: 'Chaque tuile est un parc, dimensionnée selon son dénivelé et regroupée par province : la surface d’une province additionne le dénivelé de tous ses parcs.',
+      mosaicNote: 'Les dénivelés publiés ne mesurent pas tous la même chose : voyez-y une image, pas un classement.',
+      tap: 'Touchez un parc pour l’afficher ici.',
+      aria: { ridge: 'Graphique en crêtes du dénivelé des parcs par province', columns: 'Graphique en colonnes du dénivelé des parcs par province, avec les médianes', mosaic: 'Carte proportionnelle du dénivelé des parcs par province' }
+    },
     spikeTilt: 'Inclinaison',
     spikeAria: 'Carte inclinée du Canada avec un pic sur chaque parc; la hauteur du pic est le dénivelé du parc',
     spikeTap: 'Touchez un pic pour voir son parc. Plus le pic est haut, plus la descente est grande. Pincez, ou utilisez + et −, pour zoomer.',
@@ -4075,19 +4133,42 @@ var MV = {
 };
 
 /* ══════════════════════════════════════════════════ MOUNTAIN TAB STYLES (shared)
-   Three ways to show vertical drop, picked with the Style buttons at the top of
-   the Mountain tab and remembered on this device:
+   Ways to show vertical drop, picked from the icon grid at the top of the
+   Mountain tab and remembered on this device:
      spikes  (default) a tilted map, one spike per park, spike height = vertical drop
      crown   a ring of peaks, one per park, grouped west to east
      classic the guide's original chart (unchanged)
+     ridge   one ridge per group (province, region or country), north at the back
+     columns one column of dots per group, with a bar at the median
+     mosaic  a treemap: tiles sized by vertical, grouped
+   A guide can add styles of its own through MV.more (see below).
    This block is the same in all four park guides (USA, Canada, New Zealand,
    Europe); tools/check-shared.py compares the copies. Everything that differs
    between guides (map frames, land shapes, colours, wording, how a park card
    opens) lives in the MV settings object just above it.
-   Spikes and crown show every park with a published vertical that passes the
+   Every style but classic shows the parks with a published vertical that pass the
    current search and filter, all on one scale (the tallest park in the guide),
-   so a filtered view still compares fairly with the full one. */
-var MOUNTAIN_STYLES = ['spikes', 'crown', 'classic'];
+   so a filtered view still compares fairly with the full one.
+   Wording comes from MV.tx(): styleGridLabel, styles.<key>.label and .desc, and
+   xs.ridgeIntro, columnsIntro, mosaicIntro, mosaicNote, tap and aria.<key>.
+   Optional MV settings for the grid's charts:
+     ridgeLon  [west, east] edges of the ridgeline (default: the parks' own range)
+     ridgeInset(p)  true for outlying parks: the ridgeline gives them a strip at the left, off its scale
+     nf(v)     number formatter        total(m)  a group's summed vertical, as text
+     est(p)    true if the vertical is an estimate (hollow dot, fainter tile)
+     kind(p)   what the figure measures, shown under the chart
+     more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p) }] */
+var MOUNTAIN_STYLES = ['spikes', 'crown', 'classic', 'ridge', 'columns', 'mosaic'];   // the grid's order
+var EXTRA_STYLES = { ridge: drawRidge, columns: drawColumns, mosaic: drawMosaic };    // drawn by renderExtraStyle
+var STYLE_ICONS = {
+  spikes: /* Lucide "map" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
+  crown: /* Lucide "crown" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg>',
+  classic: /* Lucide "mountain" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+  ridge: /* Lucide "chart-area" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/></svg>',
+  columns: /* Lucide "chart-scatter" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="18.5" cy="5.5" r=".5" fill="currentColor"/><circle cx="11.5" cy="11.5" r=".5" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".5" fill="currentColor"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/></svg>',
+  mosaic: /* Lucide "layout-dashboard" (ISC) */ '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>'
+};
+(MV.more || []).forEach(function(m) { MOUNTAIN_STYLES.push(m.key); EXTRA_STYLES[m.key] = m.draw; STYLE_ICONS[m.key] = m.icon; });
 var mountainStyle = 'spikes';
 try {
   var savedMountainStyle = localStorage.getItem(MV.styleKey);
@@ -4119,15 +4200,17 @@ function mvFrameDef(key) {
 }
 function mvInFrame(p, f) { var c = p.coords; return c[1] >= f.x0 && c[1] <= f.x1 && c[0] >= f.y0 && c[0] <= f.y1; }
 
+/* The icon grid, two rows. Also used above the guide's own Classic chart. */
 function mountainStyleBarHtml() {
-  var tx = MV.tx();
-  return '<div class="mv-stylebar" role="group" aria-label="' + mvEsc(tx.mountainStyle) + '">'
-    + '<span class="mv-stylebar-label">' + tx.mountainStyle + '</span>'
-    + '<span class="mv-seg">'
-    + mvSegBtn('setMountainStyle', 'spikes', tx.mountainStyleSpikes, mountainStyle === 'spikes')
-    + mvSegBtn('setMountainStyle', 'crown', tx.mountainStyleCrown, mountainStyle === 'crown')
-    + mvSegBtn('setMountainStyle', 'classic', tx.mountainStyleClassic, mountainStyle === 'classic')
-    + '</span></div>';
+  var tx = MV.tx(), cols = Math.ceil(MOUNTAIN_STYLES.length / 2);
+  return '<div class="mv-stylebar mv-stylegrid" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))"'
+    + ' role="group" aria-label="' + mvEsc(tx.styleGridLabel) + '">'
+    + MOUNTAIN_STYLES.map(function(k) {
+        var st = tx.styles[k];
+        return '<button type="button" aria-pressed="' + (mountainStyle === k) + '" title="' + mvEsc(st.desc) + '"'
+          + ' onclick="setMountainStyle(\'' + k + '\')">' + STYLE_ICONS[k] + '<span>' + st.label + '</span></button>';
+      }).join('')
+    + '</div>';
 }
 
 function setMountainStyle(style) {
@@ -4154,6 +4237,8 @@ function spikeFrameKey(parks) {
 }
 
 function renderMountainViz(container) {
+  mvBind(container);
+  if (EXTRA_STYLES[mountainStyle]) { renderExtraStyle(container); return; }
   var tx = MV.tx();
   var parks = MV.parks();
   if (mvSel != null && !parks.some(function(p) { return String(p.id) === mvSel; })) mvSel = null;
@@ -4191,22 +4276,29 @@ function renderMountainViz(container) {
 
   var tilt = document.getElementById('mv-tilt');
   if (tilt) tilt.addEventListener('input', function() { mvTilt = +tilt.value; drawMountainViz(); });
-  if (!container._mvBound) {
-    container._mvBound = true;
-    mvBindZoom(container);
-    container.addEventListener('click', function(e) {
-      if (Date.now() - (container._mvDragAt || 0) < 400) return;   // the end of a drag or pinch, not a tap
-      var t = e.target.closest ? e.target.closest('.mv-hit') : null;
-      if (t) mvPick(t.getAttribute('data-id'));
-      var o = e.target.closest ? e.target.closest('.mv-open-btn') : null;
-      if (o) mvOpen(o.getAttribute('data-id'));
-    });
-    container.addEventListener('keydown', function(e) {
-      var t = e.target.closest ? e.target.closest('.mv-hit') : null;
-      if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mvPick(t.getAttribute('data-id'), true); }
-    });
-  }
   drawMountainViz();
+}
+
+function mvBind(container) {
+  if (container._mvBound) return;
+  container._mvBound = true;
+  mvBindZoom(container);
+  container.addEventListener('click', function(e) {
+    if (Date.now() - (container._mvDragAt || 0) < 400) return;   // the end of a drag or pinch, not a tap
+    var t = e.target.closest ? e.target.closest('.mv-hit') : null;
+    if (t) mvPick(t.getAttribute('data-id'));
+    var x = e.target.closest ? e.target.closest('.xs-mark') : null;
+    if (x) xsPick(x);
+    var o = e.target.closest ? e.target.closest('.mv-open-btn') : null;
+    if (o) mvOpen(o.getAttribute('data-id'));
+  });
+  container.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var t = e.target.closest ? e.target.closest('.mv-hit') : null;
+    if (t) { e.preventDefault(); mvPick(t.getAttribute('data-id'), true); }
+    var x = e.target.closest ? e.target.closest('.xs-mark') : null;
+    if (x) { e.preventDefault(); xsPick(x); }
+  });
 }
 
 function mvPick(id, keepFocus) {
@@ -4629,6 +4721,219 @@ function drawSummitCrown(svg, parks, sel) {
   }
 }
 
+/* ── Ridgeline, country columns, mosaic, and whatever a guide adds in MV.more ── */
+var XS_RIDGE_MIN_W = 720;     // px: the ridgeline scrolls sideways below this width
+var XS_RIDGE_AMP = 150;       // px: height of the guide's tallest park in the ridgeline
+var XS_RIDGE_SIGMA = 0.0073;  // how wide each park's hump spreads, as a share of the ridgeline's degrees of longitude
+var XS_NARROW = 560;          // px: below this, groups are named by their short code
+var XS_RIDGE_INSET_W = 56;    // px: width of the ridgeline's strip for MV.ridgeInset parks
+var xsSel = null;             // id (as text) of the park picked in one of these styles
+
+function xsMore(key) { return (MV.more || []).filter(function(m) { return m.key === key; })[0]; }
+function xsParks(key, from) {   // from: the list to narrow; default, what the search and filters leave
+  var ps = from || MV.parks(), m = xsMore(key);
+  return m && m.has ? ps.filter(m.has) : ps;
+}
+function renderExtraStyle(container) {
+  var tx = MV.tx(), x = tx.xs, key = mountainStyle, more = xsMore(key);
+  var parks = xsParks(key);
+  if (xsSel && !parks.some(function(p) { return String(p.id) === xsSel; })) xsSel = null;
+  var note = more ? (more.note ? more.note(parks) : '') : (x[key + 'Note'] || '');
+  container.innerHTML = mountainStyleBarHtml()
+    + '<p class="xs-intro">' + (more ? more.intro() : x[key + 'Intro']) + '</p>'
+    + (parks.length
+        ? '<div class="xs-stage" id="xs-stage"><svg id="xs-svg" class="xs-svg" role="group" aria-label="'
+          + mvEsc(more ? more.aria() : x.aria[key]) + '"></svg></div>'
+          + '<div class="mv-info mv-empty" id="xs-info" aria-live="polite"></div>'
+        : '<p class="mv-empty-note">' + tx.vizNone + '</p>')
+    + (note ? '<p class="xs-note">' + note + '</p>' : '')
+    + '<p class="xs-note">' + tx.vizNote + '</p>';
+  if (parks.length) drawExtraStyle();
+}
+function drawExtraStyle() {
+  var svg = document.getElementById('xs-svg'), stage = document.getElementById('xs-stage');
+  if (!svg || !stage || !EXTRA_STYLES[mountainStyle]) return;
+  stage._xsW = stage.clientWidth;
+  var out = EXTRA_STYLES[mountainStyle](xsParks(mountainStyle), Math.max(300, stage.clientWidth || 700));
+  svg.setAttribute('viewBox', '0 0 ' + out.w + ' ' + out.h);
+  svg.style.width = out.w + 'px';
+  svg.style.height = out.h + 'px';
+  svg.innerHTML = out.html;
+  xsShowInfo();
+}
+
+/* shared pieces for the drawings */
+function xsDisp(m) { return MV.imperial() ? m * FT_PER_M : m; }          // metres → shown unit
+function xsUnit() { return MV.imperial() ? 'ft' : 'm'; }
+function xsStep() {                                                       // axis step, shown unit
+  var step = MV.imperial() ? 2000 : 500;
+  return xsDisp(mvMaxVert()) <= step ? step / 5 : step;                   // finer when the tallest park is small
+}
+function xsNum(v) { return MV.nf ? MV.nf(v) : Number(v).toLocaleString(); }
+function xsTotal(m) { return MV.total ? MV.total(m) : xsNum(Math.round(xsDisp(m))) + '\u202f' + xsUnit(); }
+function xsMark(p) {
+  var id = String(p.id), cls = 'xs-mark' + (id === xsSel ? ' xs-on' : '');
+  return ' class="' + cls + '" data-id="' + mvEsc(id) + '" tabindex="0" role="button" aria-label="'
+    + mvEsc(MV.name(p) + ', ' + MV.fmt(p)) + '"';
+}
+function xsGroups(parks) { return MV.groups.filter(function(c) { return parks.some(function(p) { return MV.group(p) === c; }); }); }
+function xsGroupLabel(c, W) { return W < XS_NARROW ? MV.groupCode(c) : MV.groupName(c); }
+function xsIn(parks, c) { return parks.filter(function(p) { return MV.group(p) === c; }); }
+/* horizontal grid lines with labels in the shown unit, from 0 to the top value (metres) */
+function xsAxis(L, W, Y, topM, zeroLabel) {
+  var html = '', step = xsStep(), topD = xsDisp(topM);
+  for (var v = 0; v <= topD + 1e-6; v += step) {
+    var m = MV.imperial() ? v / FT_PER_M : v, y = Y(m).toFixed(1);
+    html += '<line x1="' + L + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" class="xs-grid"/>'
+      + '<text class="xs-dim" x="' + (L - 4) + '" y="' + (+y + 4) + '" text-anchor="end">'
+      + (v ? xsNum(v) : (zeroLabel || '0 ' + xsUnit())) + '</text>';
+  }
+  return html;
+}
+function xsTopM(maxM) { var step = xsStep(); var d = Math.ceil(xsDisp(maxM) / step) * step; return MV.imperial() ? d / FT_PER_M : d; }
+
+/* Ridgeline: one ridge per group, northernmost at the back. */
+function xsInInset(p) { return !!(MV.ridgeInset && MV.ridgeInset(p)); }
+function xsLonRange() {
+  if (MV.ridgeLon) return MV.ridgeLon;
+  var lons = MV.all().filter(function(p) { return !xsInInset(p); }).map(function(p) { return p.coords[1]; });
+  var a = Math.min.apply(null, lons), b = Math.max.apply(null, lons), pad = Math.max((b - a) * 0.06, 0.5);
+  return [a - pad, b + pad];
+}
+function drawRidge(parks, W0, o) {   // o.gap: px between baselines
+  var cs = xsGroups(parks);
+  var lat = function(c) { var ps = xsIn(parks, c); return ps.reduce(function(a, p) { return a + p.coords[0]; }, 0) / ps.length; };
+  cs.sort(function(a, b) { return lat(b) - lat(a); });
+  var longest = Math.max.apply(null, cs.map(function(c) { return MV.groupName(c).length; }));
+  var W = Math.max(W0, XS_RIDGE_MIN_W), L = W0 < XS_NARROW ? 40 : Math.max(96, Math.round(longest * 6.2) + 8);
+  var range = xsLonRange(), x0 = range[0], x1 = range[1];
+  var k = XS_RIDGE_AMP / mvMaxVert(), sig = (x1 - x0) * XS_RIDGE_SIGMA;
+  var gap = (o && o.gap) || (cs.length > 10 ? 24 : Math.min(60, 480 / cs.length));   // a few ridges get more air
+  /* room above the back ridge for whichever ridge reaches highest */
+  var top = 14 + Math.max.apply(null, cs.map(function(c, ci) {
+    return Math.max.apply(null, xsIn(parks, c).map(MV.vertM)) * k - ci * gap;
+  }));
+  var H = Math.round(top + gap * (cs.length - 1) + 24);
+  /* outlying parks (MV.ridgeInset) sit in their own strip, left of the west-east scale */
+  var far = MV.all().filter(xsInInset).map(function(p) { return p.coords[1]; });
+  var S = far.length ? XS_RIDGE_INSET_W : 0, f0 = Math.min.apply(null, far), f1 = Math.max.apply(null, far);
+  var span = W - L - S - 10, sigPx = sig / (x1 - x0) * span;
+  var X = function(p) {
+    if (xsInInset(p)) return L + S * (0.3 + 0.4 * (f1 > f0 ? (p.coords[1] - f0) / (f1 - f0) : 0.5));
+    return L + S + (p.coords[1] - x0) / (x1 - x0) * span;
+  };
+  var paths = '', marks = '', labels = '';
+  cs.forEach(function(c, ci) {
+    var base = top + ci * gap, ps = xsIn(parks, c);
+    var d = 'M' + L + ' ' + base.toFixed(1);
+    for (var px = L; px <= W - 10; px += 2) {
+      var h = 0;
+      ps.forEach(function(p) { h = Math.max(h, MV.vertM(p) * k * Math.exp(-Math.pow(px - X(p), 2) / (2 * sigPx * sigPx))); });
+      d += 'L' + px + ' ' + (base - h).toFixed(1);
+    }
+    paths += '<path d="' + d + 'L' + (W - 10) + ' ' + base.toFixed(1) + 'Z" fill="' + MV.groupColor(c) + '" fill-opacity=".82" class="xs-ridge"/>';
+    labels += '<text x="4" y="' + (base - 3).toFixed(1) + '">' + mvEsc(xsGroupLabel(c, W0)) + '</text>';
+    ps.forEach(function(p) {
+      marks += '<circle' + xsMark(p) + ' cx="' + X(p).toFixed(1) + '" cy="' + (base - MV.vertM(p) * k).toFixed(1) + '" r="5" fill="transparent"/>';
+    });
+  });
+  if (S) paths += '<line x1="' + (L + S) + '" x2="' + (L + S) + '" y1="4" y2="' + (H - 20) + '" class="xs-grid" stroke-dasharray="3 4"/>';
+  return { w: W, h: H, html: paths + labels + marks };
+}
+
+/* Columns: a dot per park, columns ordered by median, bar at the median. */
+function drawColumns(parks, W, o) {   // o.H, o.B: height and room for group names
+  var med = function(ps) { var s = ps.map(MV.vertM).sort(function(a, b) { return a - b; }); var m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+  var cs = xsGroups(parks).sort(function(a, b) { return med(xsIn(parks, b)) - med(xsIn(parks, a)); });
+  var H = (o && o.H) || 440, L = 48, T0 = 10, narrow = W < XS_NARROW, cw = (W - L) / cs.length;
+  var longest = Math.max.apply(null, cs.map(function(c) { return xsGroupLabel(c, W).length; }));
+  var level = cw >= longest * 6.5 + 6;   // room to print the names level; otherwise codes (narrow) or slanted
+  var B = o && o.B != null ? o.B : level ? 30 : narrow ? 40 : 76;
+  var topM = xsTopM(mvMaxVert());
+  var Y = function(m) { return T0 + (1 - m / topM) * (H - T0 - B); };
+  var r = Math.max(2.4, Math.min(parks.length < 60 ? 6 : 4.2, cw / 9)), html = xsAxis(L, W, Y, topM);
+  cs.forEach(function(c, ci) {
+    var cx = L + cw * (ci + 0.5), ps = xsIn(parks, c).sort(function(a, b) { return MV.vertM(a) - MV.vertM(b); }), placed = [];
+    ps.forEach(function(p) {
+      var y = Y(MV.vertM(p)), off = 0, n = 0;
+      while (placed.some(function(q) { return Math.hypot(q.x - (cx + off), q.y - y) < r * 2.05; })) { n++; off = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * r * 2.05; }
+      placed.push({ x: cx + off, y: y });
+      html += '<circle' + xsMark(p) + ' cx="' + (cx + off).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="'
+        + (MV.est && MV.est(p) ? 'var(--bg-card)' : MV.groupColor(c)) + '" stroke="' + MV.groupColor(c) + '" stroke-width="1.4"/>';
+    });
+    var my = Y(med(ps)).toFixed(1), half = Math.min(cw * 0.38, 45);
+    html += '<line x1="' + (cx - half).toFixed(1) + '" x2="' + (cx + half).toFixed(1) + '" y1="' + my + '" y2="' + my + '" class="xs-median"/>';
+    html += level || narrow
+      ? '<text x="' + cx.toFixed(1) + '" y="' + (H - B + 16) + '" text-anchor="middle" font-size="' + (narrow ? 10 : 11) + '">' + mvEsc(xsGroupLabel(c, W)) + '</text>'
+      : '<text transform="translate(' + (cx + 4).toFixed(1) + ',' + (H - B + 10) + ') rotate(55)" font-size="11">' + mvEsc(MV.groupName(c)) + '</text>';
+  });
+  return { w: W, h: H, html: html };
+}
+
+/* Mosaic: a squarified treemap, groups first, then parks inside each. */
+function xsSquarify(items, x, y, w, h) {
+  var out = [], rest = items.slice(), tot = rest.reduce(function(a, b) { return a + b.a; }, 0);
+  while (rest.length) {
+    var shortSide = Math.min(w, h), row = [], best = Infinity;
+    for (var i = 0; i < rest.length; i++) {
+      var r = row.concat(rest[i]), sum = r.reduce(function(a, b) { return a + b.a; }, 0), side = sum / tot * (w >= h ? w : h);
+      var worst = Math.max.apply(null, r.map(function(q) { var len = q.a / sum * shortSide; return Math.max(side / len, len / side); }));
+      if (worst <= best) { best = worst; row = r; } else break;
+    }
+    var s = row.reduce(function(a, b) { return a + b.a; }, 0), frac = s / tot, o = 0;
+    if (w >= h) { var rw = w * frac; row.forEach(function(q) { var qh = h * q.a / s; out.push(Object.assign({}, q, { x: x, y: y + o, w: rw, h: qh })); o += qh; }); x += rw; w -= rw; }
+    else { var rh = h * frac; row.forEach(function(q) { var qw = w * q.a / s; out.push(Object.assign({}, q, { x: x + o, y: y, w: qw, h: rh })); o += qw; }); y += rh; h -= rh; }
+    rest = rest.slice(row.length); tot -= s;
+  }
+  return out;
+}
+function drawMosaic(parks, W) {
+  var H = Math.round(Math.min(520, Math.max(360, W * 0.62))), html = '', labels = '';
+  var sum = function(ps) { return ps.reduce(function(a, p) { return a + MV.vertM(p); }, 0); };
+  var groups = xsGroups(parks).map(function(c) { return { c: c, a: sum(xsIn(parks, c)) }; }).sort(function(a, b) { return b.a - a.a; });
+  xsSquarify(groups, 0, 0, W, H).forEach(function(g) {
+    var ps = xsIn(parks, g.c).map(function(p) { return { p: p, a: MV.vertM(p) }; }).sort(function(a, b) { return b.a - a.a; });
+    xsSquarify(ps, g.x, g.y, g.w, g.h).forEach(function(t) {
+      html += '<rect' + xsMark(t.p) + ' x="' + t.x.toFixed(1) + '" y="' + t.y.toFixed(1) + '" width="' + Math.max(0, t.w - 1).toFixed(1)
+        + '" height="' + Math.max(0, t.h - 1).toFixed(1) + '" fill="' + MV.groupColor(g.c) + '" fill-opacity="' + (MV.est && MV.est(t.p) ? 0.55 : 0.9) + '"/>';
+    });
+    html += '<rect x="' + g.x.toFixed(1) + '" y="' + g.y.toFixed(1) + '" width="' + g.w.toFixed(1) + '" height="' + g.h.toFixed(1) + '" class="xs-group"/>';
+    if (g.w > 70 && g.h > 34) {
+      /* name and total if they fit the tile, else the short code and total, else the code */
+      var fits = function(t) { return t.length * 6.6 <= g.w - 8; }, total = xsTotal(g.a);
+      var text = xsGroupLabel(g.c, W) + ' ' + total;
+      if (!fits(text)) text = MV.groupCode(g.c) + ' ' + total;
+      if (!fits(text)) text = MV.groupCode(g.c);
+      labels += '<text class="xs-on-tile" x="' + (g.x + 6).toFixed(1) + '" y="' + (g.y + 18).toFixed(1) + '">' + mvEsc(text) + '</text>';
+    }
+  });
+  return { w: W, h: H, html: html + labels };
+}
+
+/* The info panel under the drawing: the picked park, its figure, what it measures, and a button to its card. */
+function xsShowInfo() {
+  var info = document.getElementById('xs-info');
+  if (!info) return;
+  var tx = MV.tx(), p = null, more = xsMore(mountainStyle);
+  MV.all().forEach(function(q) { if (String(q.id) === xsSel) p = q; });
+  if (!p) { info.className = 'mv-info mv-empty'; info.textContent = tx.xs.tap; return; }
+  var bits = [MV.sub(p)];
+  if (MV.kind && MV.kind(p)) bits.push(MV.kind(p));
+  if (more && more.info) bits.push(more.info(p));
+  info.className = 'mv-info';
+  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc(MV.fmt(p)) + '</span>'
+    + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(p)) + '</span>'
+    + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
+    + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(p.id) + '">' + tx.vizOpenCard + '</button>';
+}
+function xsPick(el) {
+  xsSel = el.getAttribute('data-id');
+  var svg = document.getElementById('xs-svg');
+  if (svg) Array.prototype.forEach.call(svg.querySelectorAll('.xs-on'), function(m) { m.classList.remove('xs-on'); });
+  el.classList.add('xs-on');
+  xsShowInfo();
+}
+
 /* Redraw at a new width (phone turned, window resized). */
 var mvResizeTimer = null;
 window.addEventListener('resize', function() {
@@ -4636,6 +4941,8 @@ window.addEventListener('resize', function() {
   mvResizeTimer = setTimeout(function() {
     var mvs = document.getElementById('mv-stage');
     if (mvs && mvs.clientWidth && mvs.clientWidth !== mvs._mvW) drawMountainViz();
+    var xs = document.getElementById('xs-stage');
+    if (xs && xs.clientWidth && xs.clientWidth !== xs._xsW) drawExtraStyle();
   }, 120);
 });
 /* ══════════════════════════════════════════════════ END MOUNTAIN TAB STYLES */

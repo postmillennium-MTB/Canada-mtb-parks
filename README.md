@@ -116,6 +116,29 @@ The badge list and its order live in one place (`BADGE_ORDER` in `index.html`); 
 - **Mountain tab styles** (every style but Classic, and the icon grid) are one block marked `MOUNTAIN TAB STYLES (shared)`, the same in all four PMR park guides. What is Canada's own sits in the `MV` settings object just above it: the map frames (`frames`, in degrees), the land shapes, colours, wording and how a park card opens. Change the shared block in all four guides or none; see Sister guides below.
 - Iframe-safe and mobile-first; designed to embed on postmillenniumrenaissance.com and in Pinkbike articles
 
+### How park cards are written
+
+The standard for all four PMR park guides (USA, Canada, New Zealand and Europe), set by the
+author in December 2026. It applies to new and rewritten cards; older cards here keep their
+text until they are next rewritten.
+
+**Voice.** The author's own, "redfoxrun" (their Pinkbike handle): plain, short, data-first
+sentences that say what is not known. Never invent ride experiences, and never write as if the
+author rode somewhere unless they say so.
+
+**What makes a park different.** Cover what applies and skip what doesn't:
+
+- the nearest big city, and how far it is in a straight line
+- **Funiculars and easyLOOP systems: call them out in almost every case.** Funiculars above all,
+  because they are relatively unique. An easyLOOP is a tow hook that lets a drag lift pull bikes
+  by the stem. Mention any other lift only when it's worth knowing about
+- a well-known racer from the town or the area
+- bike and component makers, and notable residents, near the park, in the province or territory, or
+  elsewhere in Canada. Not every park will have one, so leave this out when nothing fits
+- races, festivals and local history or geography
+
+**Sources.** Every claim needs one that can be checked. If there is none, leave the claim out.
+
 ### Sister guides
 
 This guide is one of four PMR lift-served bike park guides. Each one is its own repo
@@ -285,6 +308,22 @@ Sites officiels des parcs et stations ; Trailforks ; liste officielle des client
 - **Carte :** contours des provinces, territoires, pays voisins et lacs tirés de Natural Earth (domaine public), intégrés au fichier, avec des noms de villes qui apparaissent au zoom. Aucun serveur de tuiles ni requête externe ; la carte suit chaque thème.
 - **Routes des virées :** `NA_ROADS`, un seul réseau États-Unis + Canada partagé avec le guide américain : routes et traversiers canadiens, autoroutes et routes américaines tirés des routes 1:10m de Natural Earth (domaine public), plus une cinquantaine de routes d'accès aux parcs tirées d'OpenStreetMap, intégrés au fichier ; aucun serveur d'itinéraires. Les virées traversent la frontière là où passent les routes.
 - Aucune analytique ni collecte de données ; seule requête externe : Google Fonts
+
+### Rédaction des fiches
+
+Règle commune aux quatre guides PMR, fixée par l'auteur en décembre 2026. Elle vaut pour les fiches nouvelles ou réécrites ; les autres gardent leur texte d'ici là.
+
+**Ton.** Celui de l'auteur, « redfoxrun » (son pseudo Pinkbike) : des phrases simples et courtes, les données d'abord, en disant ce qu'on ne sait pas. Aucun récit de sortie inventé ; ne jamais laisser entendre que l'auteur a roulé quelque part, à moins qu'il ne le dise.
+
+**Ce qui distingue un parc** (seulement ce qui s'applique) :
+
+- la grande ville la plus proche et sa distance à vol d'oiseau
+- **les funiculaires et les systèmes easyLOOP : à signaler dans presque tous les cas.** Surtout les funiculaires, car ils sont relativement uniques. Un easyLOOP est un crochet qui permet à un téléski de tirer le vélo par la potence. Les autres remontées, seulement si elles sortent de l'ordinaire
+- un pilote connu de la ville ou de la région
+- les fabricants de vélos et de composants, et les résidents connus, près du parc, dans la province ou le territoire, ou ailleurs au Canada. Tous les parcs n'en auront pas : on omet ce point si rien ne convient
+- les courses, les festivals, et l'histoire ou la géographie locales
+
+**Sources.** Chaque affirmation en demande une, vérifiable ; sinon, on la laisse de côté.
 
 ### Guides apparentés
 

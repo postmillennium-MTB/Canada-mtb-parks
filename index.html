@@ -4157,7 +4157,8 @@ var MV = {
      nf(v)     number formatter        total(m)  a group's summed vertical, as text
      est(p)    true if the vertical is an estimate (hollow dot, fainter tile)
      kind(p)   what the figure measures, shown under the chart
-     more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p) }] */
+     more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p),
+               figure(p), value(p), kind(p) }]; the last three replace the park's own figure where they return text */
 var MOUNTAIN_STYLES = ['spikes', 'crown', 'classic', 'ridge', 'columns', 'mosaic'];   // the grid's order
 var EXTRA_STYLES = { ridge: drawRidge, columns: drawColumns, mosaic: drawMosaic };    // drawn by renderExtraStyle
 var STYLE_ICONS = {
@@ -4772,9 +4773,9 @@ function xsStep() {                                                       // axi
 function xsNum(v) { return MV.nf ? MV.nf(v) : Number(v).toLocaleString(); }
 function xsTotal(m) { return MV.total ? MV.total(m) : xsNum(Math.round(xsDisp(m))) + '\u202f' + xsUnit(); }
 function xsMark(p) {
-  var id = String(p.id), cls = 'xs-mark' + (id === xsSel ? ' xs-on' : '');
+  var id = String(p.id), cls = 'xs-mark' + (id === xsSel ? ' xs-on' : ''), more = xsMore(mountainStyle);
   return ' class="' + cls + '" data-id="' + mvEsc(id) + '" tabindex="0" role="button" aria-label="'
-    + mvEsc(MV.name(p) + ', ' + MV.fmt(p)) + '"';
+    + mvEsc(MV.name(p) + ', ' + ((more && more.figure && more.figure(p)) || MV.fmt(p))) + '"';
 }
 function xsGroups(parks) { return MV.groups.filter(function(c) { return parks.some(function(p) { return MV.group(p) === c; }); }); }
 function xsGroupLabel(c, W) { return W < XS_NARROW ? MV.groupCode(c) : MV.groupName(c); }
@@ -4918,10 +4919,11 @@ function xsShowInfo() {
   MV.all().forEach(function(q) { if (String(q.id) === xsSel) p = q; });
   if (!p) { info.className = 'mv-info mv-empty'; info.textContent = tx.xs.tap; return; }
   var bits = [MV.sub(p)];
-  if (MV.kind && MV.kind(p)) bits.push(MV.kind(p));
+  var kind = (more && more.kind && more.kind(p)) || (MV.kind && MV.kind(p));
+  if (kind) bits.push(kind);
   if (more && more.info) bits.push(more.info(p));
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc(MV.fmt(p)) + '</span>'
+  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(p)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(p.id) + '">' + tx.vizOpenCard + '</button>';

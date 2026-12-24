@@ -53,9 +53,6 @@ December 2026 at Jon's request (they always counted in practice: Johnstown in th
 Pic du Jer, Góra Żar, Beatenberg and Magglingen in Europe). Change the wording in all four
 pages, READMEs and CLAUDE.md files together.
 
-- **Card text** (all four guides): new or rewritten park text follows "How park cards are written"
-  in the README (Jon's standard, December 2026).
-
 ## Scope: what counts as a "bike park" here
 
 "Bike park" is an overloaded term in the industry. Many facilities that

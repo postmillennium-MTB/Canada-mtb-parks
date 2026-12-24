@@ -26,8 +26,9 @@ those are twin copies between those two guides only.
 
 They are separate single-file pages, so nothing is shared at runtime. A few blocks are
 **copied byte-for-byte into all four** and must stay that way:
-- the Mountain tab's Spike map and Summit crown (`MOUNTAIN TAB STYLES (shared)` to
-  `END MOUNTAIN TAB STYLES`; per-guide settings live in `var MV = {...}` just above it);
+- the Mountain tab's icon grid and every style but Classic (`MOUNTAIN TAB STYLES (shared)`
+  to `END MOUNTAIN TAB STYLES`; per-guide settings live in `var MV = {...}` just above it),
+  and their CSS (`MOUNTAIN STYLE GRID CSS (shared)` to `END MOUNTAIN STYLE GRID CSS`);
 - the Classic chart, `function renderPeakChart`;
 - the "Other bike parks:" flag row (`SISTER GUIDES ROW STYLES (shared)` and
   `SISTER GUIDES ROW (shared)`; per-guide `--sg-*` colours and the line that hides the
@@ -342,10 +343,11 @@ this line, word for word:
   labels, hover/tap only (dense). Hover or keyboard focus floats the name over the
   peak; on touch, first tap shows it and a second tap removes the peak. A peak
   that was not on the previous render plays a one-off shimmer (`pk-fresh`).
-- **Spike map and Summit crown = `MOUNTAIN TAB STYLES (shared)`** (search that name;
-  styles are the `.mv-*` rules). The Mountain tab opens on the Spike map; a Style
-  setting at the top switches to Summit crown or back to Classic (the
-  `renderPeakChart` chart above), and the choice is remembered on the device. This
+- **Every style but Classic = `MOUNTAIN TAB STYLES (shared)`** (search that name; CSS is the
+  `.mv-*` rules and `MOUNTAIN STYLE GRID CSS (shared)`). The Mountain tab opens on the Spike
+  map; an icon grid at the top switches between Spike map, Summit crown, Classic (the
+  `renderPeakChart` chart above), Ridgeline, columns and mosaic, and the choice is remembered
+  on the device. A guide-only style joins the grid through `MV.more`. This
   block is a **shared copy**: the same code, byte-for-byte, sits in the USA, Canada, New
   Zealand and Europe guides. Fix it in one, copy the whole block to the other three, then
   run `tools/check-shared.py`. Everything
@@ -406,7 +408,7 @@ are changed in all four at once.
 
 | Idea | Where it lives | Notes |
 |---|---|---|
-| Spike map, Summit crown, Classic chart | the shared Mountain block, all four | Europe's **mini Mountain card** (small spike map that fades to the crown every 7 s, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
+| Spike map, Summit crown, Ridgeline, columns, mosaic, Classic chart, icon grid | the shared Mountain blocks, all four | Europe adds Steepness fan and Altitude columns through `MV.more`; a guide that records trail length or lift station heights can do the same. Europe's **mini Mountain card** (previews of its eight styles fading in turn, beside the story bar) is a trial there; if Jon likes it, it moves into the shared block for all four |
 | Road trips, cross-border snapshot, park sync | USA + Canada only (`tools/sync-other-parks.js`, `build-road-network.py`, `park-access.geojson`) | Europe has its own network builder (`tools/build_road_network_eu.py`, `check_roads.py`) adapted from Canada's |
 | Colour checks | Canada/USA `tools/check-trip-colours.js`; Europe `tools/check_colors.py` | Same standard everywhere: numbers, not eyes |
 | Baked-in hillshade (no tile server) | Europe and New Zealand `tools/build_relief.py` | Terrarium tiles; the USA and Canada maps use flat vector land only |

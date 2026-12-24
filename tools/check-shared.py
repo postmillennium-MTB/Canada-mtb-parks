@@ -11,7 +11,9 @@ Nothing is shared at runtime, so a few blocks are copied by hand into every
 index.html. This script compares those copies and reports any that drifted:
 
   * the Mountain tab block between "MOUNTAIN TAB STYLES (shared)" and
-    "END MOUNTAIN TAB STYLES" (Spike map and Summit crown)
+    "END MOUNTAIN TAB STYLES" (the style grid and every chart but Classic)
+  * its grid and chart styles, between "MOUNTAIN STYLE GRID CSS (shared)" and
+    "END MOUNTAIN STYLE GRID CSS"
   * function renderPeakChart (the Classic peak chart)
   * the "Other bike parks:" flag row: its styles between "SISTER GUIDES ROW
     STYLES (shared)" and "END SISTER GUIDES ROW STYLES", and its markup between
@@ -61,8 +63,10 @@ def function_block(text, name):
 
 
 CHECKS = [
-    ('Mountain tab block (Spike map, Summit crown)', 'index.html',
+    ('Mountain tab block (style grid and charts)', 'index.html',
      lambda t: marked_block(t, 'MOUNTAIN TAB STYLES (shared)', 'END MOUNTAIN TAB STYLES')),
+    ('Mountain style grid CSS', 'index.html',
+     lambda t: marked_block(t, 'MOUNTAIN STYLE GRID CSS (shared)', 'END MOUNTAIN STYLE GRID CSS')),
     ('renderPeakChart (Classic chart)', 'index.html',
      lambda t: function_block(t, 'renderPeakChart')),
     ('"Other bike parks:" row styles', 'index.html',

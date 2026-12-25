@@ -225,6 +225,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 - Dec 2026 — The mark at the top left of the page is now a moose (🫎) in place of the maple leaf (Jon's request). Phones and computers from before 2023 may show an empty box in its place, since the moose emoji is newer.
 - Dec 2026 — Each park card shows its province's or territory's flag in the bottom-right corner, 36 px tall like the country badges in the Europe guide. The seven flags are the current official ones from Wikimedia Commons, stored inside the page as small WebP images in `FLAGS` (just above `PROVINCES`), so nothing is loaded from the network. They add about 29 KB.
+- Dec 2026 — Picking a park in the Mountain tab's Province mosaic shows the same flag on the card under the chart.
 - Dec 2026 — Inclusion rule now names funiculars: "chairlift, gondola or funicular access for bikes, with dedicated downhill trails to ride back down" (footer, EN/FR; same rule in all four guides). No Canadian park was left out for having a funicular, so the park list is unchanged.
 - Dec 2026 — Mountain tab: three more styles (Ridgeline, Province columns, Province mosaic), in English and French, brought over from the Europe guide into the shared block; the three Style buttons became an icon grid.
 - Dec 2026 — "Other bike parks:" row under the title, with flag links to the USA, Europe and New Zealand guides (the same row in all four guides; text in French when the page is). `tools/check-shared.py` added to catch shared code that drifts between the guides.

@@ -4162,7 +4162,9 @@ var MV = {
      emblem(p, style)  HTML for a small flag or crest at the start of the picked park's card, '' for none
      kind(p)   what the figure measures, shown under the chart
      more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p),
-               figure(p), value(p), kind(p) }]; the last three replace the park's own figure where they return text */
+               figure(p), value(p), kind(p) }]; the last three replace the park's own figure where they return text
+     views     { styleKey: [{ key, label, draw(parks, width), intro, aria, after(parks) }] }: a switch above
+               that style; the first view is the default and may leave everything but key and label out */
 var MOUNTAIN_STYLES = ['spikes', 'crown', 'classic', 'ridge', 'columns', 'mosaic'];   // the grid's order
 var EXTRA_STYLES = { ridge: drawRidge, columns: drawColumns, mosaic: drawMosaic };    // drawn by renderExtraStyle
 var STYLE_ICONS = {
@@ -4740,16 +4742,40 @@ function xsParks(key, from) {   // from: the list to narrow; default, what the s
   var ps = from || MV.parks(), m = xsMore(key);
   return m && m.has ? ps.filter(m.has) : ps;
 }
+/* A style with more than one view (MV.views): the switch above the chart picks one, and the
+   choice is remembered on this device. */
+var xsViewPick = {};
+function xsViews(key) { return (MV.views && MV.views[key]) || []; }
+function xsView(key) {
+  if (!(key in xsViewPick)) {
+    try { xsViewPick[key] = localStorage.getItem(MV.styleKey + '-view-' + key); } catch (e) { xsViewPick[key] = null; }
+  }
+  var views = xsViews(key);
+  return views.filter(function(v) { return v.key === xsViewPick[key]; })[0] || views[0] || null;
+}
+function setStyleView(val) {
+  xsViewPick[mountainStyle] = val;
+  try { localStorage.setItem(MV.styleKey + '-view-' + mountainStyle, val); } catch (e) {}
+  MV.rerender();
+  var btn = document.querySelector('.xs-views button[aria-pressed="true"]');
+  if (btn) btn.focus();
+}
 function renderExtraStyle(container) {
   var tx = MV.tx(), x = tx.xs, key = mountainStyle, more = xsMore(key);
   var parks = xsParks(key);
   if (xsSel && !parks.some(function(p) { return String(p.id) === xsSel; })) xsSel = null;
   var note = more ? (more.note ? more.note(parks) : '') : (x[key + 'Note'] || '');
-  container.innerHTML = mountainStyleBarHtml()
-    + '<p class="xs-intro">' + (more ? more.intro() : x[key + 'Intro']) + '</p>'
+  var view = xsView(key);
+  var switcher = view ? '<div class="mv-controls"><span class="mv-seg xs-views" role="group" aria-label="'
+    + mvEsc(tx.styles[key] ? tx.styles[key].label : key) + '">'
+    + xsViews(key).map(function(v) { return mvSegBtn('setStyleView', v.key, v.label, v === view); }).join('')
+    + '</span></div>' : '';
+  container.innerHTML = mountainStyleBarHtml() + switcher
+    + '<p class="xs-intro">' + ((view && view.intro) || (more ? more.intro() : x[key + 'Intro'])) + '</p>'
     + (parks.length
         ? '<div class="xs-stage" id="xs-stage"><svg id="xs-svg" class="xs-svg" role="group" aria-label="'
-          + mvEsc(more ? more.aria() : x.aria[key]) + '"></svg></div>'
+          + mvEsc((view && view.aria) || (more ? more.aria() : x.aria[key])) + '"></svg></div>'
+          + (view && view.after ? view.after(parks) : '')
           + '<div class="mv-info mv-empty" id="xs-info" aria-live="polite"></div>'
         : '<p class="mv-empty-note">' + tx.vizNone + '</p>')
     + (note ? '<p class="xs-note">' + note + '</p>' : '')
@@ -4760,7 +4786,8 @@ function drawExtraStyle() {
   var svg = document.getElementById('xs-svg'), stage = document.getElementById('xs-stage');
   if (!svg || !stage || !EXTRA_STYLES[mountainStyle]) return;
   stage._xsW = stage.clientWidth;
-  var out = EXTRA_STYLES[mountainStyle](xsParks(mountainStyle), Math.max(300, stage.clientWidth || 700));
+  var view = xsView(mountainStyle), draw = (view && view.draw) || EXTRA_STYLES[mountainStyle];
+  var out = draw(xsParks(mountainStyle), Math.max(300, stage.clientWidth || 700));
   svg.setAttribute('viewBox', '0 0 ' + out.w + ' ' + out.h);
   svg.style.width = out.w + 'px';
   svg.style.height = out.h + 'px';

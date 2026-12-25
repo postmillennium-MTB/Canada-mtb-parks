@@ -1516,6 +1516,7 @@ details[open] .prov-chevron { transform: rotate(180deg); }
 
 .card-footer { margin-top: auto; display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
 .card-flag { margin-left: auto; flex: none; display: block; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
+.mv-info .card-flag { margin-left: 0; }   /* on the mosaic's card it sits at the left, before the figure */
 .card-link {
   display: inline-flex; align-items: center; gap: 4px;
   font-family: var(--font-d); font-size: 0.78rem; font-weight: 600;
@@ -3231,7 +3232,7 @@ const PARKS = [
 
 /* ══════════════════════════════════════════════════ PROVINCE FLAGS
    Small provincial or territorial flag in the bottom-right corner of each park
-   card, shown 36 px tall to match the country badges in the Europe guide. One
+   card (and on the picked park's card under the Mountain tab's mosaic), shown 36 px tall to match the country badges in the Europe guide. One
    entry per code in PROVINCES. Each flag is a 96 px tall WebP made from the
    Wikimedia Commons file "Flag of <Province>.svg", stored inline so the page
    makes no outside requests. Drawn once as <symbol>s, so each card only
@@ -4111,6 +4112,8 @@ var MV = {
   name: function(p) { return p.name[lang] || p.name.en; },
   shortName: function(p) { return shortParkName(p.name[lang] || p.name.en); },
   sub: function(p) { var c = p.city ? (p.city[lang] || p.city.en) : ''; return provName(p.province) + ' · ' + c.split(',')[0]; },
+  /* the province's flag on the card under the mosaic */
+  emblem: function(p, style) { return style === 'mosaic' ? renderFlag(p.province) : ''; },
   tx: function() { return T[lang]; },
   rerender: function() { renderMountain(); },
   /* Open the park's card in the list below, clearing a search or filter that hides it. */

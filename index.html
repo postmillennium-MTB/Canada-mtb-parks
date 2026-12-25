@@ -4156,6 +4156,7 @@ var MV = {
      ridgeInset(p)  true for outlying parks: the ridgeline gives them a strip at the left, off its scale
      nf(v)     number formatter        total(m)  a group's summed vertical, as text
      est(p)    true if the vertical is an estimate (hollow dot, fainter tile)
+     emblem(p, style)  HTML for a small flag or crest at the start of the picked park's card, '' for none
      kind(p)   what the figure measures, shown under the chart
      more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p),
                figure(p), value(p), kind(p) }]; the last three replace the park's own figure where they return text */
@@ -4339,7 +4340,8 @@ function drawMountainViz() {
     return;
   }
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
+  info.innerHTML = (MV.emblem ? MV.emblem(sel, mountainStyle) : '')
+    + '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(sel)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(MV.sub(sel)) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(sel.id) + '">' + tx.vizOpenCard + '</button>';
@@ -4923,7 +4925,8 @@ function xsShowInfo() {
   if (kind) bits.push(kind);
   if (more && more.info) bits.push(more.info(p));
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
+  info.innerHTML = (MV.emblem ? MV.emblem(p, mountainStyle) : '')
+    + '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(p)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(p.id) + '">' + tx.vizOpenCard + '</button>';

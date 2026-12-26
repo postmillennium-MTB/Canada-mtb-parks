@@ -171,6 +171,10 @@ off-season, which is already handled by each park's `season` field).
   The `badge--closed` colours are the `--badge-closed-*` tokens; the badge key
   and the Stats badge filter pick it up from `BADGE_ORDER`. Flag any new
   closure to Jon right away.
+- **Every closed park is on record in the README, and stays there** (Jon, December 2026). When a park
+  closes, pauses, reopens or is renamed, update the tables under "Closed parks" in README.md in the same
+  change, with the date, what closed and a source. Never delete a row or a closed park's card. Then run
+  `python3 -I tools/check-closed-parks.py`; GitHub runs it too and fails if a park has gone missing.
 - Keep closed parks in the list rather than deleting them — this guide has
   historical/reference value (see how README changelog entries treat past
   corrections), and Whistler-era history matters to this audience. A

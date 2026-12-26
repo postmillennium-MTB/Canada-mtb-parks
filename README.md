@@ -107,6 +107,35 @@ The badge list and its order live in one place (`BADGE_ORDER` in `index.html`); 
 - **Vélo MSM** is a volunteer-run trail network; lift days are run by Mont Ste-Marie resort management, so confirm lift operation before visiting.
 - Calabogie Peaks (ON) was a lift-served DH park but discontinued bike uplift in the mid-2000s and is excluded.
 
+### Closed parks
+
+<!-- CLOSED-PARKS:BEGIN -->
+**Closed parks stay on record** (Jon's rule, December 2026). A park that closes keeps its card,
+marked Closed, and gets a row here with the date, what closed and a source. Rows are never deleted:
+a park that reopens or changes its name moves to the last table. `tools/check-closed-parks.py`
+runs on GitHub after every change and fails if a park goes missing from these tables or from the
+guide. The check reports the problem; it can't stop a change made directly on `main`, so fix a red
+result when it appears.
+
+#### Closed or paused, still on the guide
+
+| Park | Location | Status | Since | What closed | Coming back? | Source |
+|---|---|---|---|---|---|---|
+| Sir Sam's Bike Park | Eagle Lake (Haliburton), ON | Closed | Summer 2026 | Trails and camps, while a quad chairlift is built | To be assessed for 2027 | [Sir Sam's](https://www.sirsams.ca/explore/mountain-biking) |
+
+#### Closed, no card on the guide
+
+| Park | Location | Since | What closed | Source |
+|---|---|---|---|---|
+| Calabogie Peaks | Calabogie, ON | Mid-2000s | Bike uplift | From the data notes above; source not recorded |
+
+#### Reopened, renamed or removed
+
+| Park | What happened |
+|---|---|
+
+<!-- CLOSED-PARKS:END -->
+
 ### Technical notes
 
 - Single HTML file (about 1 MB including the embedded libraries and highway data); no build step, bundler or package manager
@@ -302,6 +331,10 @@ Sites officiels des parcs et stations ; Trailforks ; liste officielle des client
 - **Mont Sutton** porte le badge Remontée limitée : le centre positionne son réseau comme XC/enduro, non descente.
 - **Vélo MSM** est un réseau géré par des bénévoles ; les jours de remontée sont assurés par la direction de Mont Ste-Marie — confirmez avant de vous déplacer.
 - Calabogie Peaks (Ontario) a cessé le transport de vélos au milieu des années 2000 et est exclu.
+
+### Parcs fermés
+
+Les parcs fermés restent dans le guide et dans le tableau « Closed parks » de la section anglaise, avec la date, ce qui a fermé et une source. Ce tableau n'est tenu qu'en anglais. Une vérification automatique échoue si un parc en disparaît.
 
 ### Notes techniques
 

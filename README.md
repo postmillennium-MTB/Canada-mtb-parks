@@ -97,13 +97,14 @@ The badge list and its order live in one place (`BADGE_ORDER` in `index.html`); 
 
 ### Data notes
 
+- Every English park note lists its sources on the card, with the date they were last checked.
 - Trail distances (km) are confirmed from official sources for two parks: Whistler (80 km) and Sun Peaks (89 km). Other parks list a trail count only; the guide does not guess a distance.
 - Vertical drop is the lift-served vertical from the highest accessible lift terminal to the base, as published by the park. Both metres and feet are stored.
 - Season dates, hours and lift availability change annually. Verify with each park before a visit.
 - Grouse Mountain and RED Mountain opened in 2025 (Phase 1); counts and distances will grow. RED Mountain is Phase 1 of a four-phase Gravity Logic master plan.
 - **Cypress Mountain** is announced but not open; construction is underway toward a summer 2027 target. The vertical shown (279 m / 915 ft) is the trail's published top-to-bottom descent, not the 356 m / 1,168 ft rise of the Raven Ridge chairlift. Trail count and distance haven't been published.
 - **Sir Sam's** (ON) carries the *Closed* badge: the 2026 mountain bike season was cancelled (trails closed, camps not held) while a new quad chairlift is built. The resort says only that it will assess resuming operations for 2027, so next season is uncertain. Its figures reflect the last season it operated (2025). Source: sirsams.ca/explore/mountain-biking.
-- **Mont Sutton** carries *Limited Uplift*: the resort positions its network as XC/enduro, not downhill, and chairlift access is per ride.
+- **Mont Sutton** carries *Limited Uplift*: the network is mostly XC/enduro with some downhill, and chairlift access is per ride or a pass add-on.
 - **Vélo MSM** is a volunteer-run trail network; lift days are run by Mont Ste-Marie resort management, so confirm lift operation before visiting.
 - Calabogie Peaks (ON) was a lift-served DH park but discontinued bike uplift in the mid-2000s and is excluded.
 
@@ -252,6 +253,7 @@ Built with Leaflet.js (BSD 2-Clause) and Leaflet.MarkerCluster (MIT). Map outlin
 
 ### Changelog
 
+- Dec 2026 — All 30 English park notes rewritten to the card rules above, each with its sources and a "checked" date shown under the note (`sources` and `checked` in `PARKS`; same look as the Europe guide). French notes are unchanged and older, so the source line stays off in French. Corrected from the parks' own pages and results: Bromont's 1992 Worlds were the third, not the second; Panorama's bike lift is the Mile 1 Express, not the Champagne Express; Fernie's daily lift is the Elk Chair; Bromont runs two lifts for bikes, not four; Mont-Sainte-Anne's World Cup years now read 1991–2025 (it was not on the 2026 calendar); Whistler (2026) and Grouse (2001, 2003) gained the UCI World Cup badge; Poley lost the Community / Non-Profit badge (it was owned by local shareholders and was sold in December 2026); trail counts updated for eleven parks, seasons for four and lift names for five. Vertical drops and coordinates are unchanged.
 - Dec 2026 — The mark at the top left of the page is now a moose (🫎) in place of the maple leaf (Jon's request). Phones and computers from before 2023 may show an empty box in its place, since the moose emoji is newer.
 - Dec 2026 — Each park card shows its province's or territory's flag in the bottom-right corner, 36 px tall like the country badges in the Europe guide. The seven flags are the current official ones from Wikimedia Commons, stored inside the page as small WebP images in `FLAGS` (just above `PROVINCES`), so nothing is loaded from the network. They add about 29 KB.
 - Dec 2026 — Picking a park in the Mountain tab's Province mosaic shows the same flag on the card under the chart.
